@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<title>Fahrbericht – Polish Permits</title>
+<meta name="theme-color" content="#1f1f1f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="Fahrbericht">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<style>
+  :root { --red:#ed2024; --bg:#0c0c0c; --card:#151515; --line:#2a2a2a; }
+  * { box-sizing:border-box; }
+  html, body { margin:0; height:100%; background:var(--bg); color:#f2f2f2; font:15px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
+  #app { position:fixed; inset:0; padding-top:env(safe-area-inset-top); background:#f3f3f3; }
+  #app iframe { width:100%; height:100%; border:0; display:block; }
+  #splash { position:fixed; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:18px; background:var(--bg); z-index:5; transition:opacity .3s; }
+  #splash img { width:96px; height:96px; border-radius:22px; }
+  .spin { width:34px; height:34px; border:3px solid #333; border-top-color:var(--red); border-radius:50%; animation:sp 1s linear infinite; }
+  @keyframes sp { to { transform:rotate(360deg); } }
+  #install { position:fixed; inset:0; z-index:10; background:var(--bg); overflow:auto; display:none; }
+  .wrap { max-width:460px; margin:0 auto; padding:calc(28px + env(safe-area-inset-top)) 20px 30px; text-align:center; }
+  .wrap img { width:88px; height:88px; border-radius:20px; }
+  h1 { font-size:24px; margin:14px 0 4px; } .pl { color:#a3a3a3; font-size:14px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px; margin-top:18px; text-align:left; }
+  .card b { color:#fff; } ol { padding-left:20px; margin:8px 0 0; } li { margin:6px 0; }
+  .btn { display:block; width:100%; border:0; border-radius:999px; padding:14px; font:700 16px inherit; font-family:inherit; margin-top:14px; cursor:pointer; }
+  .pri { background:var(--red); color:#fff; } .sec { background:#1f1f1f; color:#ddd; border:1px solid #3a3a3a; }
+  .ico { display:inline-block; border:1px solid #555; border-radius:6px; padding:0 6px; font-size:13px; }
+  #offline { position:fixed; left:0; right:0; bottom:0; z-index:20; background:var(--red); color:#fff; text-align:center; padding:8px 12px calc(8px + env(safe-area-inset-bottom)); font-size:14px; display:none; }
+</style>
+</head>
+<body>
+<div id="splash"><img src="icon-192.png" alt=""><div class="spin"></div></div>
+<div id="app"></div>
+
+<div id="install"><div class="wrap">
+  <img src="icon-192.png" alt="Fahrbericht">
+  <h1>Fahrbericht installieren</h1>
+  <div class="pl">Zainstaluj aplikację „Fahrbericht“</div>
+
+  <div class="card" id="android" style="display:none">
+    <button class="btn pri" id="btnInstall">App installieren / Zainstaluj</button>
+    <p class="pl" style="margin:10px 0 0">Falls kein Knopf erscheint: Menü <span class="ico">⋮</span> → „App installieren“ bzw. „Zum Startbildschirm hinzufügen“.<br>Jeśli nie ma przycisku: menu <span class="ico">⋮</span> → „Zainstaluj aplikację“.</p>
+  </div>
+
+  <div class="card" id="ios" style="display:none">
+    <b>iPhone (Safari):</b>
+    <ol>
+      <li>Unten auf <span class="ico">⬆︎</span> „Teilen“ tippen<br><span class="pl">Stuknij „Udostępnij“</span></li>
+      <li>„Zum Home-Bildschirm“ wählen<br><span class="pl">Wybierz „Do ekranu początkowego“</span></li>
+      <li>Oben rechts „Hinzufügen“<br><span class="pl">Stuknij „Dodaj“</span></li>
+    </ol>
+    <p class="pl" style="margin:10px 0 0">Wichtig: in <b>Safari</b> öffnen, nicht in Chrome oder WhatsApp. / Otwórz w <b>Safari</b>.</p>
+  </div>
+
+  <div class="card">Danach das Symbol <b>„Fahrbericht“</b> auf dem Startbildschirm antippen und mit deinem Zugang anmelden.<br><span class="pl">Potem otwórz ikonę „Fahrbericht“ i zaloguj się swoim kontem.</span></div>
+  <button class="btn sec" id="btnSkip">Ohne Installation weiter / Dalej bez instalacji</button>
+</div></div>
+
+<div id="offline">Keine Internetverbindung / Brak połączenia z internetem</div>
+
+<script>
+  // Adresse der Fahrer-App (Google Apps Script). Bleibt gleich, auch wenn die App weiterentwickelt wird.
+  var APP_URL = 'https://script.google.com/macros/s/AKfycbycIVg1i3_t-yMb2QX75mHlZ32GyjlB1x_BqBwDA9GUPmPssRdx_F-4hbUerxo1FmckEg/exec';
+
+  var standalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true || /[?&]app=1/.test(location.search);
+  var isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  var skip = false; try { skip = sessionStorage.getItem('pp_skip') === '1'; } catch (e) {}
+
+  function loadApp() {
+    document.getElementById('install').style.display = 'none';
+    if (document.querySelector('#app iframe')) return;
+    var f = document.createElement('iframe');
+    f.src = APP_URL; f.title = 'Fahrbericht';
+    f.allow = 'clipboard-write';
+    f.onload = function () { var s = document.getElementById('splash'); s.style.opacity = 0; setTimeout(function () { s.style.display = 'none'; }, 300); };
+    document.getElementById('app').appendChild(f);
+    setTimeout(function () { document.getElementById('splash').style.display = 'none'; }, 15000);
+  }
+
+  if (standalone || skip) loadApp();
+  else {
+    document.getElementById('splash').style.display = 'none';
+    document.getElementById('install').style.display = 'block';
+    document.getElementById(isIOS ? 'ios' : 'android').style.display = 'block';
+  }
+
+  var deferred = null;
+  window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); deferred = e; });
+  document.getElementById('btnInstall').onclick = function () {
+    if (deferred) { deferred.prompt(); deferred.userChoice.then(function () { deferred = null; }); }
+    else alert('Bitte über das Browser-Menü ⋮ → „App installieren“.\nMenu ⋮ → „Zainstaluj aplikację“.');
+  };
+  window.addEventListener('appinstalled', function () {
+    document.getElementById('android').innerHTML = '<b>✓ Installiert / Zainstalowano.</b><p class="pl" style="margin:6px 0 0">Jetzt das Symbol „Fahrbericht“ auf dem Startbildschirm öffnen.<br>Otwórz ikonę „Fahrbericht“ na ekranie głównym.</p>';
+  });
+  document.getElementById('btnSkip').onclick = function () { try { sessionStorage.setItem('pp_skip', '1'); } catch (e) {} loadApp(); };
+
+  function net() { document.getElementById('offline').style.display = navigator.onLine ? 'none' : 'block'; }
+  window.addEventListener('online', net); window.addEventListener('offline', net); net();
+
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function () {});
+</script>
+</body>
+</html>
