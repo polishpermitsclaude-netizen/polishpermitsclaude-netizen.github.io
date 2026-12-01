@@ -14,9 +14,7 @@ a{color:#fff}
 header{background:var(--head);border-bottom:1px solid #333}
 .hbar{max-width:1500px;margin:auto;display:flex;align-items:center;gap:28px;padding:14px max(3vw,16px);flex-wrap:wrap}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;padding-right:28px;border-right:1px solid #3a3a3a}
-.brand .wm{font:500 30px/0.92 Oswald,sans-serif;letter-spacing:.5px;text-transform:uppercase}
-.brand .wm span{display:block}.brand .wm .r{color:var(--red)}
-.brand svg{width:58px;height:58px}
+.brand img{height:64px;width:auto;display:block}
 .htxt{flex:1}
 .htxt h1{font:600 26px/1.1 Oswald,sans-serif;margin:0;letter-spacing:.3px}
 .htxt p{margin:4px 0 0;color:#cfcfcf;font-size:14px}
@@ -94,18 +92,18 @@ footer{border-top:1px solid #222;color:#bdbdbd;text-align:center;font-size:14px;
 .leaflet-bar a{background:#1b1b1b;color:#fff;border-color:#333}
 .mk{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font:700 13px Montserrat,sans-serif;color:#fff;border:3px solid #fff;box-shadow:0 1px 6px rgba(0,0,0,.7);cursor:grab}
 .brk{width:24px;height:24px;border-radius:6px;display:grid;place-items:center;font:700 12px Montserrat,sans-serif;color:#fff;border:2px solid #fff;box-shadow:0 1px 5px rgba(0,0,0,.6)}
-.tgl{width:100%;min-height:42px;border-radius:999px;border:1px solid #3a3a3a;background:#0b0b0b;color:#bbb;font:600 13px Montserrat,sans-serif;padding:8px 10px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}
+.tgl{width:100%;min-height:42px;border-radius:999px;border:1px solid #3a3a3a;background:#0b0b0b;color:#bbb;font:600 11px/1.15 Montserrat,sans-serif;padding:6px 10px;text-align:center;overflow:hidden;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}
 .tgl::before{content:"";width:10px;height:10px;border-radius:50%;background:#555;flex:none}
 .tgl.on{background:var(--red);border-color:var(--red);color:#fff}.tgl.on::before{background:#fff}
 .popbtn{margin-top:6px;background:var(--red);color:#fff;border:0;border-radius:999px;padding:5px 12px;font:600 12px Montserrat,sans-serif;cursor:pointer}
 @media(max-width:900px){.wrap{grid-template-columns:minmax(0,1fr)}.sum{grid-template-columns:repeat(2,minmax(0,1fr))}#map{height:380px}.hcontact{display:none}.brand{border:0;padding:0}}
-@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 10px;padding-inline-start:8.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mut)}.stack td:empty{display:none}.brand .wm{font-size:24px}.brand svg{width:44px;height:44px}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 10px;padding-inline-start:8.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mut)}.stack td:empty{display:none}.brand img{height:48px}}
 @media print{aside,.tools,#map,.maphint,.hero,footer{display:none}.wrap{display:block}body{background:#fff;color:#000}}
 </style>
 </head>
 <body>
 <header><div class="hbar">
-  <a class="brand" href="https://www.polishpermits.com" aria-label="Polish Permits"><span class="wm"><span>Polish</span><span class="r">Permits</span></span><svg viewBox="120 120 322 294" aria-hidden="true"><polygon fill="#fff" points="347.71 267.49 216.61 408.27 216.61 381.73 323 267.49 216.61 153.23 216.61 126.69 347.71 267.49"/><polygon fill="#fff" points="435.56 267.49 304.47 408.27 304.47 381.73 410.86 267.49 304.47 153.23 304.47 126.69 435.56 267.49"/><polygon fill="#ed2024" points="160.21 272.45 246.89 272.45 126.69 398.03 126.69 305.98 160.21 272.45"/><polygon fill="#fff" points="160.18 262.51 126.69 228.98 126.69 136.92 246.89 262.51 160.18 262.51"/></svg></a>
+  <a class="brand" href="https://www.polishpermits.com"><img src="../logo-weiss.svg" alt="Polish Permits" width="158" height="64"></a>
   <div class="htxt"><h1>Routenprüfung Schwertransport</h1><p>Baustellen und Sperrungen auf deutschen Autobahnen gegen Ihre Fahrzeugmaße prüfen</p></div>
   <div class="hcontact">Fragen? Rufen Sie an: <b>+48 34.3895.001</b><br>info@polishpermits.com</div>
 </div></header>
@@ -119,7 +117,7 @@ footer{border-top:1px solid #222;color:#bdbdbd;text-align:center;font-size:14px;
     <div><label for="vl">Länge (m)</label><input id="vl" type="number" step="0.1" min="0" value="25"></div>
     <div><label for="vg">Gewicht (t)</label><input id="vg" type="number" step="0.1" min="0" value="60"></div>
   </div>
-  <div class="g2" style="margin-top:10px"><div><label for="va">Max. Achslast (t)</label><input id="va" type="number" step="0.1" min="0" placeholder="optional"></div><div><label for="bB">Brücken</label><button type="button" id="bB" class="tgl on" aria-pressed="true">Brückenbeschränkungen</button></div></div>
+  <div class="g2" style="margin-top:10px"><div><label for="va">Max. Achslast (t)</label><input id="va" type="number" step="0.1" min="0" placeholder="optional"></div><div><label for="bB">Brücken</label><button type="button" id="bB" class="tgl on" aria-pressed="true">Brücken&shy;beschränkungen</button></div></div>
   <p class="hint">Der Brücken-Button blendet die lastbeschränkten Brücken auf der Route ein oder aus.</p>
 
   <h2>2. Zeitraum der Fahrt</h2>
