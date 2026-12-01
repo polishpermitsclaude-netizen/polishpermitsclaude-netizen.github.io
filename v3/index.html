@@ -99,102 +99,106 @@ footer{border-top:1px solid #222;color:#bdbdbd;text-align:center;font-size:14px;
 .tgl{width:100%;min-height:42px;border-radius:999px;border:1px solid #3a3a3a;background:#0b0b0b;color:#bbb;font:600 11px/1.15 Montserrat,sans-serif;padding:6px 10px;text-align:center;overflow:hidden;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}
 .tgl::before{content:"";width:10px;height:10px;border-radius:50%;background:#555;flex:none}
 .tgl.on{background:var(--red);border-color:var(--red);color:#fff}.tgl.on::before{background:#fff}
+.lang{display:flex;background:#0b0b0b;border:1px solid #3a3a3a;border-radius:999px;padding:3px;gap:2px;flex:none}
+.lang button{border:0;background:none;color:#bbb;font:600 13px Montserrat,sans-serif;padding:6px 11px;border-radius:999px;cursor:pointer;min-width:40px}
+.lang button:hover{color:#fff}.lang button.on{background:var(--red);color:#fff}
 .popbtn{margin-top:6px;background:var(--red);color:#fff;border:0;border-radius:999px;padding:5px 12px;font:600 12px Montserrat,sans-serif;cursor:pointer}
 @media(max-width:900px){.wrap{grid-template-columns:minmax(0,1fr)}.sum{grid-template-columns:repeat(2,minmax(0,1fr))}#map{height:380px}.hcontact{display:none}.brand{border:0;padding:0}}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 10px;padding-inline-start:8.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mut)}.stack td:empty{display:none}.brand img{height:48px}}
-@media print{aside,.tools,#map,.maphint,.hero,footer{display:none}.wrap{display:block}body{background:#fff;color:#000}}
+@media print{.lang,aside,.tools,#map,.maphint,.hero,footer{display:none}.wrap{display:block}body{background:#fff;color:#000}}
 </style>
 </head>
 <body>
 <header><div class="hbar">
   <a class="brand" href="https://www.polishpermits.com"><img src="../logo-weiss.svg" alt="Polish Permits" width="158" height="64"></a>
-  <div class="htxt"><h1>Routenprüfung Schwertransport</h1><p>Baustellen und Sperrungen auf deutschen Autobahnen gegen Ihre Fahrzeugmaße prüfen</p></div>
-  <div class="hcontact">Fragen? Rufen Sie an: <b>+48 34.3895.001</b><br>info@polishpermits.com</div>
+  <div class="htxt"><h1 data-t="h1">Routenprüfung Schwertransport</h1><p data-t="h1sub">Baustellen und Sperrungen auf deutschen Autobahnen gegen Ihre Fahrzeugmaße prüfen</p></div>
+  <div class="hcontact"><span data-t="call">Fragen? Rufen Sie an:</span> <b>+48 34.3895.001</b><br>info@polishpermits.com</div>
+  <div class="lang" role="group" aria-label="Sprache / Język / Language"><button type="button" data-lang="de" lang="de" title="Deutsch">DE</button><button type="button" data-lang="pl" lang="pl" title="Polski">PL</button><button type="button" data-lang="en" lang="en" title="English">EN</button></div>
 </div></header>
-<section class="hero"><div><h2>Routenprüfung</h2><p>Fahrzeugmaße eingeben, Start und Ziel oder Grenzübergang wählen – wir zeigen alle Dauer-, Tages- und Nachtbaustellen sowie lastbeschränkten Brücken auf Ihrer Route.</p></div></section>
+<section class="hero"><div><h2 data-t="heroH">Routenprüfung</h2><p data-t="heroP">Fahrzeugmaße eingeben, Start und Ziel oder Grenzübergang wählen – wir zeigen alle Dauer-, Tages- und Nachtbaustellen sowie lastbeschränkten Brücken auf Ihrer Route.</p></div></section>
 <div class="wrap">
 <aside>
   <form id="f">
-  <h2>1. Fahrzeug / Ladung</h2>
+  <h2 data-t="s1">1. Fahrzeug / Ladung</h2>
   <div class="g3">
-    <div><label for="vb">Breite (m)</label><input id="vb" type="number" step="0.01" min="0" value="3.50" required></div>
-    <div><label for="vl">Länge (m)</label><input id="vl" type="number" step="0.1" min="0" value="25"></div>
-    <div><label for="vg">Gewicht (t)</label><input id="vg" type="number" step="0.1" min="0" value="60"></div>
+    <div><label for="vb" data-t="lB">Breite (m)</label><input id="vb" type="number" step="0.01" min="0" value="3.50" required></div>
+    <div><label for="vl" data-t="lL">Länge (m)</label><input id="vl" type="number" step="0.1" min="0" value="25"></div>
+    <div><label for="vg" data-t="lG">Gewicht (t)</label><input id="vg" type="number" step="0.1" min="0" value="60"></div>
   </div>
-  <div class="g2" style="margin-top:10px"><div><label for="va">Max. Achslast (t)</label><input id="va" type="number" step="0.1" min="0" placeholder="optional"></div><div><label for="bB">Brücken</label><button type="button" id="bB" class="tgl on" aria-pressed="true">Brücken&shy;beschränkungen</button></div></div>
-  <p class="hint">Der Brücken-Button blendet die lastbeschränkten Brücken auf der Route ein oder aus.</p>
+  <div class="g2" style="margin-top:10px"><div><label for="va" data-t="lA">Max. Achslast (t)</label><input id="va" type="number" step="0.1" min="0" placeholder="optional" data-tp="optional"></div><div><label for="bB" data-t="lBr">Brücken</label><button type="button" id="bB" class="tgl on" aria-pressed="true"><span data-t="bB">Brücken&shy;beschränkungen</span></button></div></div>
+  <p class="hint" data-t="hB">Der Brücken-Button blendet die lastbeschränkten Brücken auf der Route ein oder aus.</p>
 
-  <h2>2. Zeitraum der Fahrt</h2>
+  <h2 data-t="s2">2. Zeitraum der Fahrt</h2>
   <select id="zr">
-    <option value="h24">Nächste 24 Stunden</option>
-    <option value="h48">Nächste 48 Stunden</option>
-    <option value="tom">Morgen (0–24 Uhr)</option>
-    <option value="d7" selected>Nächste 7 Tage</option>
-    <option value="d30">Nächste 30 Tage</option>
-    <option value="d90">Nächste 3 Monate</option>
-    <option value="cal">Zeitraum auswählen (Kalender)</option>
+    <option value="h24" data-t="z_h24">Nächste 24 Stunden</option>
+    <option value="h48" data-t="z_h48">Nächste 48 Stunden</option>
+    <option value="tom" data-t="z_tom">Morgen (0–24 Uhr)</option>
+    <option value="d7" selected data-t="z_d7">Nächste 7 Tage</option>
+    <option value="d30" data-t="z_d30">Nächste 30 Tage</option>
+    <option value="d90" data-t="z_d90">Nächste 3 Monate</option>
+    <option value="cal" data-t="z_cal">Zeitraum auswählen (Kalender)</option>
   </select>
   <div class="g2" id="calbox" style="margin-top:8px;display:none">
-    <div><label for="von">Von</label><input id="von" type="datetime-local"></div>
-    <div><label for="bis">Bis</label><input id="bis" type="datetime-local"></div>
+    <div><label for="von" data-t="von">Von</label><input id="von" type="datetime-local"></div>
+    <div><label for="bis" data-t="bis">Bis</label><input id="bis" type="datetime-local"></div>
   </div>
 
-  <h2>3. Strecke</h2>
+  <h2 data-t="s3">3. Strecke</h2>
   <div class="seg" role="tablist">
-    <button type="button" id="mR" class="on" role="tab">Start / Ziel</button>
-    <button type="button" id="mA" role="tab">Autobahnen manuell</button>
+    <button type="button" id="mR" class="on" role="tab" data-t="mR">Start / Ziel</button>
+    <button type="button" id="mA" role="tab" data-t="mA">Autobahnen manuell</button>
   </div>
   <div id="boxR">
     <div id="wps"></div>
-    <label class="chk" style="margin-top:6px"><input type="checkbox" id="cR" checked> Route mit Fahrzeugmaßen berechnen</label>
-    <label class="chk"><input type="checkbox" id="cG" checked> Gegenrichtung erkennen (grau markieren)</label>
-    <p class="hint">Lkw-Profil. Gezeigt werden nur Baustellen direkt auf der Route. Punkte lassen sich auf der Karte verschieben.</p>
+    <label class="chk" style="margin-top:6px"><input type="checkbox" id="cR" checked> <span data-t="cR">Route mit Fahrzeugmaßen berechnen</span></label>
+    <label class="chk"><input type="checkbox" id="cG" checked> <span data-t="cG">Gegenrichtung erkennen (grau markieren)</span></label>
+    <p class="hint" data-t="hR">Lkw-Profil. Gezeigt werden nur Baustellen direkt auf der Route. Punkte lassen sich auf der Karte verschieben.</p>
   </div>
   <div id="boxA" style="display:none">
     <div class="add">
-      <input id="ain" list="roads" placeholder="z. B. A7 oder A3, A9" autocomplete="off" aria-label="Autobahn hinzufügen">
-      <button type="button" class="sec" id="aadd">Hinzufügen</button>
+      <input id="ain" list="roads" placeholder="z. B. A7 oder A3, A9" data-tp="ainPh" autocomplete="off" aria-label="Autobahn hinzufügen" data-ta="ainA">
+      <button type="button" class="sec" id="aadd" data-t="add">Hinzufügen</button>
     </div>
     <datalist id="roads"></datalist>
     <div class="chips" id="chips"></div>
-    <p class="hint">Alle Autobahnen der geplanten Route eintragen. Mehrere mit Komma trennen.</p>
+    <p class="hint" data-t="hA">Alle Autobahnen der geplanten Route eintragen. Mehrere mit Komma trennen.</p>
   </div>
 
-  <h2>4. Anzeigen</h2>
-  <label class="chk"><input type="checkbox" id="cD" checked> Dauerbaustellen</label>
-  <label class="chk"><input type="checkbox" id="cT" checked> Tagesbaustellen</label>
-  <label class="chk"><input type="checkbox" id="cN" checked> Nachtbaustellen</label>
-  <label class="chk"><input type="checkbox" id="cS" checked> Sperrungen</label>
-  <label class="chk"><input type="checkbox" id="cE" checked> Gesperrte Ab-/Auffahrten (unten in der Liste)</label>
+  <h2 data-t="s4">4. Anzeigen</h2>
+  <label class="chk"><input type="checkbox" id="cD" checked> <span data-t="cD">Dauerbaustellen</span></label>
+  <label class="chk"><input type="checkbox" id="cT" checked> <span data-t="cT">Tagesbaustellen</span></label>
+  <label class="chk"><input type="checkbox" id="cN" checked> <span data-t="cN">Nachtbaustellen</span></label>
+  <label class="chk"><input type="checkbox" id="cS" checked> <span data-t="cS">Sperrungen</span></label>
+  <label class="chk"><input type="checkbox" id="cE" checked> <span data-t="cE">Gesperrte Ab-/Auffahrten (unten in der Liste)</span></label>
   <input type="checkbox" id="cB" checked hidden>
-  <label class="chk"><input type="checkbox" id="cK"> Nur kritische Stellen (rot / gelb)</label>
+  <label class="chk"><input type="checkbox" id="cK"> <span data-t="cK">Nur kritische Stellen (rot / gelb)</span></label>
 
-  <button class="pri" type="submit">Route prüfen</button>
+  <button class="pri" type="submit" data-t="go">Route prüfen</button>
   </form>
 </aside>
 
 <main>
   <div class="sum">
-    <div class="k r"><b id="nR">–</b><span>Nicht passierbar</span></div>
-    <div class="k y"><b id="nY">–</b><span>Knapp / Breite unbekannt</span></div>
-    <div class="k g"><b id="nG">–</b><span>Passierbar</span></div>
-    <div class="k s"><b id="nS">–</b><span>Sperrungen</span></div>
+    <div class="k r"><b id="nR">–</b><span data-t="kR">Nicht passierbar</span></div>
+    <div class="k y"><b id="nY">–</b><span data-t="kY">Knapp / Breite unbekannt</span></div>
+    <div class="k g"><b id="nG">–</b><span data-t="kG">Passierbar</span></div>
+    <div class="k s"><b id="nS">–</b><span data-t="cS">Sperrungen</span></div>
   </div>
-  <div id="map" role="region" aria-label="Karte"></div>
-  <div class="maphint">Karte: Start, Ziel und Wegpunkte mit der Maus ziehen · Klick auf die dunkle Route setzt einen neuen Wegpunkt · Klick auf einen Wegpunkt zum Entfernen</div>
+  <div id="map" role="region" aria-label="Karte" data-ta="mapA"></div>
+  <div class="maphint" data-t="maphint">Karte: Start, Ziel und Wegpunkte mit der Maus ziehen · Klick auf die dunkle Route setzt einen neuen Wegpunkt · Klick auf einen Wegpunkt zum Entfernen</div>
   <div class="status" id="st">Fahrzeugmaße, Zeitraum sowie Start und Ziel eingeben, dann „Route prüfen“.</div>
   <div class="tools">
-    <input id="q" type="search" placeholder="In Ergebnissen suchen…" aria-label="Suchen">
-    <div style="display:flex;gap:8px"><button class="sec" id="csv" type="button">CSV-Export</button><button class="sec" id="prn" type="button">Drucken</button></div>
+    <input id="q" type="search" placeholder="In Ergebnissen suchen…" data-tp="q" aria-label="Suchen" data-ta="qA">
+    <div style="display:flex;gap:8px"><button class="sec" id="csv" type="button" data-t="csv">CSV-Export</button><button class="sec" id="prn" type="button" data-t="prn">Drucken</button></div>
   </div>
   <div class="tbl"><table class="stack"><thead><tr>
-    <th data-s="st">Status</th><th data-s="road">Autobahn / Abschnitt</th><th data-s="art">Art</th><th data-s="t0">Gültig im Zeitraum</th>
-    <th data-s="w">Restbreite</th><th data-s="g">Max. Gewicht</th><th data-s="v">km/h</th>
-  </tr></thead><tbody id="tb"><tr><td colspan="7" class="sub">Noch keine Prüfung durchgeführt.</td></tr></tbody></table></div>
-  <div class="disc"><b>Hinweis:</b> Datenquelle ist die offene Verkehrsdaten-Schnittstelle der Autobahn GmbH des Bundes (verkehr.autobahn.de), Routing über openrouteservice, lastbeschränkte Brücken aus dem GST-Viewer der Autobahn GmbH. Bei Brücken an der Route bitte prüfen, ob die Route über das Bauwerk führt. Restbreite und Gewicht werden aus den Baustellenbeschreibungen gelesen und fehlen teilweise. Nur Bundesautobahnen. Die Prüfung ersetzt weder die Genehmigung (VEMAGS) noch die eigene Streckenkontrolle durch den Transportdurchführenden.</div>
+    <th data-s="st" data-t="th_st">Status</th><th data-s="road" data-t="th_road">Autobahn / Abschnitt</th><th data-s="art" data-t="th_art">Art</th><th data-s="t0" data-t="th_t0">Gültig im Zeitraum</th>
+    <th data-s="w" data-t="th_w">Restbreite</th><th data-s="g" data-t="th_g">Max. Gewicht</th><th data-s="v">km/h</th>
+  </tr></thead><tbody id="tb"><tr><td colspan="7" class="sub" data-t="tb0">Noch keine Prüfung durchgeführt.</td></tr></tbody></table></div>
+  <div class="disc" data-t="disc"><b>Hinweis:</b> Datenquelle ist die offene Verkehrsdaten-Schnittstelle der Autobahn GmbH des Bundes (verkehr.autobahn.de), Routing über openrouteservice, lastbeschränkte Brücken aus dem GST-Viewer der Autobahn GmbH. Bei Brücken an der Route bitte prüfen, ob die Route über das Bauwerk führt. Restbreite und Gewicht werden aus den Baustellenbeschreibungen gelesen und fehlen teilweise. Nur Bundesautobahnen. Die Prüfung ersetzt weder die Genehmigung (VEMAGS) noch die eigene Streckenkontrolle durch den Transportdurchführenden.</div>
 </main>
 </div>
-<footer>Copyright © 2026 | Routenprüfung by Polish Permits · <a href="https://www.polishpermits.com">polishpermits.com</a> · <a href="https://www.permitscloud.com">PermitsCloud</a></footer>
+<footer>Copyright © 2026 | <span data-t="foot">Routenprüfung by Polish Permits</span> · <a href="https://www.polishpermits.com">polishpermits.com</a> · <a href="https://www.permitscloud.com">PermitsCloud</a></footer>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="../grenzuebergaenge.js"></script>
@@ -203,22 +207,122 @@ footer{border-top:1px solid #222;color:#bdbdbd;text-align:center;font-size:14px;
 // ===== HIER DEN OPENROUTESERVICE-SCHLÜSSEL EINTRAGEN (account.heigit.org) =====
 const ORS_KEY='eyJvcmciOiI1YjNjZTM1OTc4NTExMTAwMDFjZjYyNDgiLCJpZCI6IjVmZDRjNDc5ZjBkZDQ3NTM4NTc1NWY4YjI3Y2MyZjRiIiwiaCI6Im11cm11cjY0In0=';
 // =============================================================================
+// ---------- Sprachen / Języki / Languages ----------
+const I18N={
+de:{title:'Routenprüfung Schwertransport · Polish Permits',h1:'Routenprüfung Schwertransport',h1sub:'Baustellen und Sperrungen auf deutschen Autobahnen gegen Ihre Fahrzeugmaße prüfen',call:'Fragen? Rufen Sie an:',
+heroH:'Routenprüfung',heroP:'Fahrzeugmaße eingeben, Start und Ziel oder Grenzübergang wählen – wir zeigen alle Dauer-, Tages- und Nachtbaustellen sowie lastbeschränkten Brücken auf Ihrer Route.',
+s1:'1. Fahrzeug / Ladung',lB:'Breite (m)',lL:'Länge (m)',lG:'Gewicht (t)',lA:'Max. Achslast (t)',optional:'optional',lBr:'Brücken',bB:'Brücken&shy;beschränkungen',hB:'Der Brücken-Button blendet die lastbeschränkten Brücken auf der Route ein oder aus.',
+s2:'2. Zeitraum der Fahrt',z_h24:'Nächste 24 Stunden',z_h48:'Nächste 48 Stunden',z_tom:'Morgen (0–24 Uhr)',z_d7:'Nächste 7 Tage',z_d30:'Nächste 30 Tage',z_d90:'Nächste 3 Monate',z_cal:'Zeitraum auswählen (Kalender)',von:'Von',bis:'Bis',
+s3:'3. Strecke',mR:'Start / Ziel',mA:'Autobahnen manuell',cR:'Route mit Fahrzeugmaßen berechnen',cG:'Gegenrichtung erkennen (grau markieren)',hR:'Lkw-Profil. Gezeigt werden nur Baustellen direkt auf der Route. Punkte lassen sich auf der Karte verschieben.',
+ainPh:'z. B. A7 oder A3, A9',ainA:'Autobahn hinzufügen',add:'Hinzufügen',hA:'Alle Autobahnen der geplanten Route eintragen. Mehrere mit Komma trennen.',
+s4:'4. Anzeigen',cD:'Dauerbaustellen',cT:'Tagesbaustellen',cN:'Nachtbaustellen',cS:'Sperrungen',cE:'Gesperrte Ab-/Auffahrten (unten in der Liste)',cK:'Nur kritische Stellen (rot / gelb)',go:'Route prüfen',
+kR:'Nicht passierbar',kY:'Knapp / Breite unbekannt',kG:'Passierbar',mapA:'Karte',maphint:'Karte: Start, Ziel und Wegpunkte mit der Maus ziehen · Klick auf die dunkle Route setzt einen neuen Wegpunkt · Klick auf einen Wegpunkt zum Entfernen',
+st0:'Fahrzeugmaße, Zeitraum sowie Start und Ziel eingeben, dann „Route prüfen“.',q:'In Ergebnissen suchen…',qA:'Suchen',csv:'CSV-Export',prn:'Drucken',
+th_st:'Status',th_road:'Autobahn / Abschnitt',th_art:'Art',th_t0:'Gültig im Zeitraum',th_w:'Restbreite',th_g:'Max. Gewicht',tb0:'Noch keine Prüfung durchgeführt.',
+disc:'<b>Hinweis:</b> Datenquelle ist die offene Verkehrsdaten-Schnittstelle der Autobahn GmbH des Bundes (verkehr.autobahn.de), Routing über openrouteservice, lastbeschränkte Brücken aus dem GST-Viewer der Autobahn GmbH. Bei Brücken an der Route bitte prüfen, ob die Route über das Bauwerk führt. Restbreite und Gewicht werden aus den Baustellenbeschreibungen gelesen und fehlen teilweise. Nur Bundesautobahnen. Die Prüfung ersetzt weder die Genehmigung (VEMAGS) noch die eigene Streckenkontrolle durch den Transportdurchführenden.',
+foot:'Routenprüfung by Polish Permits',
+L_BE:'Belgien',L_DK:'Dänemark',L_FR:'Frankreich',L_LU:'Luxemburg',L_NL:'Niederlande',L_AT:'Österreich',L_PL:'Polen',L_CH:'Schweiz',L_CZ:'Tschechien',
+gx:'GÜG',approx:'(Lage ungefähr)',adr:'Adresse',gxT:'Grenzübergang',delV:'Zwischenziel entfernen',glFrom:'Grenzübertritt von …',fa:'Autobahn',fs:'Sonstige',none:'(Keine Auswahl getroffen)',place:'Ort oder Adresse',addV:'+ Zwischenziel hinzufügen',
+wS:'Start',wZ:'Ziel',wV:'Zwischenziel',eNF:'Ort „{0}“ nicht gefunden',eGX:'Bitte für „{0}“ einen Grenzübergang wählen.',eNoPos:'Für {0} ist noch keine Lage hinterlegt.',eEnter:'Bitte „{0}“ eingeben.',
+sGeo:'Suche Orte …',sRoute:'Berechne Route …',noteNoDims:' · Hinweis: Mit diesen Maßen fand der Routendienst keine Route. Die Route wurde ohne Maßbeschränkung berechnet, bitte besonders sorgfältig prüfen.',eHttp:'Routendienst: HTTP {0}',
+rInfo:'Route {0} km über {1}',noA:'keine Autobahn',rm:'{0} entfernen',noSel:'Noch keine Autobahn gewählt.',
+b_all:'für jeglichen Verkehr gesperrt',b_gst:'für genehmigungspflichtige Schwertransporte gesperrt',b_aloneY:'Alleinfahrt auf dem Bauwerk ab {0} t',b_aloneG:'Alleinfahrt erst ab {0} t',b_wEnter:'max. {0} t – Gewicht eingeben',b_wR:'max. {0} t < Fahrzeug {1} t',b_wG:'max. {0} t ≥ Fahrzeug {1} t',b_chk:'Beschränkung prüfen',b_axR:'Achslast max. {0} t < {1} t',b_axY:'Achslast max. {0} t prüfen',
+r_exit:'Ab- bzw. Auffahrt gesperrt – Hauptfahrbahn befahrbar',r_closed:'Fahrbahn gesperrt',r_wUnk:'Restbreite nicht angegeben',r_wR:'Restbreite {0} m < Fahrzeug {1} m',r_wY:'Restbreite {0} m nur knapp über {1} m',r_gR:'zul. Gesamtgewicht {0} t < {1} t',
+opp:'andere Fahrtrichtung (laut Linienverlauf) – Status wäre: {0}',open:'offen',perm:'dauerhaft',noTime:'keine Zeitangabe',
+s_noA:'Die Route nutzt keine Autobahn.',s_needA:'Bitte mindestens eine Autobahn eintragen.',s_load:'Lade Baustellen für {0} …',s_loadN:'Lade Baustellen … {0} von {1}',s_brErr:' · Brückendaten konnten nicht geladen werden',s_fail:'Prüfung fehlgeschlagen: ',
+brOn:'Brückenbeschränkungen werden angezeigt',brOff:'Brückenbeschränkungen ausgeblendet',
+e_n:'{0} Einträge',e_onR:'auf der Route',e_on:'auf {0}',e_per:' im Zeitraum {0} bis {1}',e_br:' · davon {0} lastbeschränkte Brücken',e_opp:' · {0} in Gegenrichtung (grau)',e_exit:' · {0} gesperrte Ab-/Auffahrten (unten)',e_at:' · Stand {0} Uhr',
+st_r:'Nicht passierbar',st_y:'Prüfen',st_g:'Passierbar',st_s:'Gesperrt',st_a:'Abfahrt gesperrt',st_o:'Gegenrichtung',
+bau:'Baustelle',bauT:'Baustelle – für dieses Fahrzeug nicht passierbar',bauL:'Baustelle – nicht passierbar',
+a_Dauer:'Dauer',a_Tag:'Tag',a_Nacht:'Nacht','a_Tag/Nacht':'Tag/Nacht',a_Sperrung:'Sperrung',a_Abfahrt:'Abfahrt','a_Brücke':'Brücke',
+planned:'geplant',more:'+ {0} weitere',axle:'Achse {0} t',none2:'Keine Einträge für diese Auswahl.',
+pBr:'Brücke',pRestr:'Beschränkung',pChk:'Bitte prüfen, ob die Route über dieses Bauwerk führt.',pW:'Restbreite',
+mapErr:'Karte konnte nicht geladen werden.',attr:'© OpenStreetMap-Mitwirkende · Daten: Autobahn GmbH des Bundes',pt:'Kartenpunkt',clickAdd:'Klicken für neuen Wegpunkt',rmWp:'Wegpunkt entfernen',
+csvH:'Status|Grund|Autobahn|Abschnitt|Richtung|Art|Zeitfenster|Restbreite m|Gewicht t|km/h',csvNeed:'Erst eine Prüfung durchführen.',roadsErr:'Autobahnliste konnte nicht geladen werden. Bitte Internetverbindung prüfen.'},
+
+pl:{title:'Sprawdzenie trasy – transport nienormatywny · Polish Permits',h1:'Sprawdzenie trasy transportu nienormatywnego',h1sub:'Roboty drogowe i zamknięcia na niemieckich autostradach sprawdzone pod kątem wymiarów Twojego pojazdu',call:'Pytania? Zadzwoń:',
+heroH:'Sprawdzenie trasy',heroP:'Wpisz wymiary pojazdu, wybierz start i cel lub przejście graniczne – pokażemy wszystkie długoterminowe, dzienne i nocne roboty drogowe oraz mosty z ograniczeniem nośności na Twojej trasie.',
+s1:'1. Pojazd / ładunek',lB:'Szerokość (m)',lL:'Długość (m)',lG:'Masa (t)',lA:'Maks. nacisk na oś (t)',optional:'opcjonalnie',lBr:'Mosty',bB:'Ograniczenia mostów',hB:'Przycisk „Ograniczenia mostów” włącza lub wyłącza mosty z ograniczeniem nośności na trasie.',
+s2:'2. Termin przejazdu',z_h24:'Najbliższe 24 godziny',z_h48:'Najbliższe 48 godzin',z_tom:'Jutro (0–24)',z_d7:'Najbliższe 7 dni',z_d30:'Najbliższe 30 dni',z_d90:'Najbliższe 3 miesiące',z_cal:'Wybierz okres (kalendarz)',von:'Od',bis:'Do',
+s3:'3. Trasa',mR:'Start / cel',mA:'Autostrady ręcznie',cR:'Wyznacz trasę z uwzględnieniem wymiarów pojazdu',cG:'Rozpoznaj przeciwny kierunek (oznacz na szaro)',hR:'Profil ciężarówki. Pokazywane są tylko roboty bezpośrednio na trasie. Punkty można przesuwać na mapie.',
+ainPh:'np. A7 lub A3, A9',ainA:'Dodaj autostradę',add:'Dodaj',hA:'Wpisz wszystkie autostrady planowanej trasy. Kilka oddziel przecinkiem.',
+s4:'4. Wyświetl',cD:'Roboty długoterminowe',cT:'Roboty dzienne',cN:'Roboty nocne',cS:'Zamknięcia',cE:'Zamknięte zjazdy/wjazdy (na końcu listy)',cK:'Tylko miejsca krytyczne (czerwone / żółte)',go:'Sprawdź trasę',
+kR:'Nieprzejezdne',kY:'Na styk / szerokość nieznana',kG:'Przejezdne',mapA:'Mapa',maphint:'Mapa: start, cel i punkty pośrednie można przeciągać myszą · kliknięcie ciemnej trasy dodaje nowy punkt · kliknij punkt, aby go usunąć',
+st0:'Wpisz wymiary pojazdu, okres oraz start i cel, a następnie kliknij „Sprawdź trasę”.',q:'Szukaj w wynikach…',qA:'Szukaj',csv:'Eksport CSV',prn:'Drukuj',
+th_st:'Status',th_road:'Autostrada / odcinek',th_art:'Rodzaj',th_t0:'Obowiązuje w okresie',th_w:'Szer. przejazdu',th_g:'Maks. masa',tb0:'Nie przeprowadzono jeszcze sprawdzenia.',
+disc:'<b>Uwaga:</b> Źródłem danych jest otwarty interfejs danych o ruchu Autobahn GmbH des Bundes (verkehr.autobahn.de), trasa wyznaczana jest przez openrouteservice, a mosty z ograniczeniem nośności pochodzą z przeglądarki GST Autobahn GmbH. W przypadku mostów przy trasie sprawdź, czy trasa faktycznie przebiega przez dany obiekt. Szerokość przejazdu i masa są odczytywane z opisów robót i czasem ich brakuje. Opisy odcinków i robót pochodzą od Autobahn GmbH i są w języku niemieckim. Tylko autostrady federalne. Sprawdzenie nie zastępuje zezwolenia (VEMAGS) ani własnej kontroli trasy przez przewoźnika.',
+foot:'Sprawdzenie trasy by Polish Permits',
+L_BE:'Belgia',L_DK:'Dania',L_FR:'Francja',L_LU:'Luksemburg',L_NL:'Holandia',L_AT:'Austria',L_PL:'Polska',L_CH:'Szwajcaria',L_CZ:'Czechy',
+gx:'GÜG',approx:'(lokalizacja przybliżona)',adr:'Adres',gxT:'Przejście graniczne',delV:'Usuń punkt pośredni',glFrom:'Wjazd do Niemiec z …',fa:'Autostrada',fs:'Inne',none:'(Nie wybrano)',place:'Miejscowość lub adres',addV:'+ Dodaj punkt pośredni',
+wS:'Start',wZ:'Cel',wV:'Punkt pośredni',eNF:'Nie znaleziono miejsca „{0}”',eGX:'Wybierz przejście graniczne dla pola „{0}”.',eNoPos:'Dla {0} nie zapisano jeszcze lokalizacji.',eEnter:'Uzupełnij pole „{0}”.',
+sGeo:'Szukam miejsc …',sRoute:'Wyznaczam trasę …',noteNoDims:' · Uwaga: z tymi wymiarami serwis nie znalazł trasy. Trasę wyznaczono bez ograniczeń wymiarów – sprawdź ją szczególnie dokładnie.',eHttp:'Serwis tras: HTTP {0}',
+rInfo:'Trasa {0} km przez {1}',noA:'brak autostrady',rm:'Usuń {0}',noSel:'Nie wybrano jeszcze autostrady.',
+b_all:'zamknięty dla całego ruchu',b_gst:'zamknięty dla transportów nienormatywnych wymagających zezwolenia',b_aloneY:'od {0} t przejazd po obiekcie bez innych pojazdów',b_aloneG:'przejazd bez innych pojazdów dopiero od {0} t',b_wEnter:'maks. {0} t – podaj masę',b_wR:'maks. {0} t < pojazd {1} t',b_wG:'maks. {0} t ≥ pojazd {1} t',b_chk:'Sprawdź ograniczenie',b_axR:'nacisk na oś maks. {0} t < {1} t',b_axY:'sprawdź nacisk na oś (maks. {0} t)',
+r_exit:'Zjazd lub wjazd zamknięty – jezdnia główna przejezdna',r_closed:'Jezdnia zamknięta',r_wUnk:'Nie podano szerokości przejazdu',r_wR:'Szerokość przejazdu {0} m < pojazd {1} m',r_wY:'Szerokość przejazdu {0} m tylko nieznacznie powyżej {1} m',r_gR:'dop. masa całkowita {0} t < {1} t',
+opp:'przeciwny kierunek jazdy (wg przebiegu odcinka) – status byłby: {0}',open:'otwarte',perm:'stałe',noTime:'brak danych o czasie',
+s_noA:'Trasa nie prowadzi autostradą.',s_needA:'Wpisz co najmniej jedną autostradę.',s_load:'Wczytuję roboty drogowe dla {0} …',s_loadN:'Wczytuję roboty drogowe … {0} z {1}',s_brErr:' · nie udało się wczytać danych o mostach',s_fail:'Sprawdzenie nie powiodło się: ',
+brOn:'Ograniczenia mostów są wyświetlane',brOff:'Ograniczenia mostów są ukryte',
+e_n:'Pozycje: {0}',e_onR:'na trasie',e_on:'na {0}',e_per:' w okresie od {0} do {1}',e_br:' · w tym mosty z ograniczeniem nośności: {0}',e_opp:' · w przeciwnym kierunku (szare): {0}',e_exit:' · zamknięte zjazdy/wjazdy (na dole): {0}',e_at:' · stan na {0}',
+st_r:'Nieprzejezdne',st_y:'Sprawdzić',st_g:'Przejezdne',st_s:'Zamknięte',st_a:'Zjazd zamknięty',st_o:'Przeciwny kierunek',
+bau:'Roboty drogowe',bauT:'Roboty drogowe – nieprzejezdne dla tego pojazdu',bauL:'Roboty drogowe – nieprzejezdne',
+a_Dauer:'Długoterminowe',a_Tag:'Dzienne',a_Nacht:'Nocne','a_Tag/Nacht':'Dzień/noc',a_Sperrung:'Zamknięcie',a_Abfahrt:'Zjazd','a_Brücke':'Most',
+planned:'planowane',more:'+ {0} kolejne',axle:'Oś {0} t',none2:'Brak pozycji dla tego wyboru.',
+pBr:'Most',pRestr:'Ograniczenie',pChk:'Sprawdź, czy trasa przebiega przez ten obiekt.',pW:'Szerokość przejazdu',
+mapErr:'Nie udało się wczytać mapy.',attr:'© współtwórcy OpenStreetMap · Dane: Autobahn GmbH des Bundes',pt:'Punkt na mapie',clickAdd:'Kliknij, aby dodać punkt pośredni',rmWp:'Usuń punkt',
+csvH:'Status|Powód|Autostrada|Odcinek|Kierunek|Rodzaj|Okna czasowe|Szerokość m|Masa t|km/h',csvNeed:'Najpierw przeprowadź sprawdzenie.',roadsErr:'Nie udało się wczytać listy autostrad. Sprawdź połączenie z internetem.'},
+
+en:{title:'Heavy Transport Route Check · Polish Permits',h1:'Heavy Transport Route Check',h1sub:'Check roadworks and closures on German motorways against your vehicle dimensions',call:'Questions? Call us:',
+heroH:'Route check',heroP:'Enter your vehicle dimensions, choose start and destination or a border crossing – we show all long-term, daytime and night-time roadworks as well as weight-restricted bridges on your route.',
+s1:'1. Vehicle / load',lB:'Width (m)',lL:'Length (m)',lG:'Weight (t)',lA:'Max. axle load (t)',optional:'optional',lBr:'Bridges',bB:'Bridge restrictions',hB:'The bridge button shows or hides weight-restricted bridges on the route.',
+s2:'2. Travel period',z_h24:'Next 24 hours',z_h48:'Next 48 hours',z_tom:'Tomorrow (0–24 h)',z_d7:'Next 7 days',z_d30:'Next 30 days',z_d90:'Next 3 months',z_cal:'Choose period (calendar)',von:'From',bis:'To',
+s3:'3. Route',mR:'Start / destination',mA:'Motorways manually',cR:'Calculate route using vehicle dimensions',cG:'Detect opposite direction (mark grey)',hR:'HGV profile. Only roadworks directly on the route are shown. Points can be dragged on the map.',
+ainPh:'e.g. A7 or A3, A9',ainA:'Add motorway',add:'Add',hA:'Enter all motorways of the planned route. Separate several with commas.',
+s4:'4. Show',cD:'Long-term roadworks',cT:'Daytime roadworks',cN:'Night-time roadworks',cS:'Closures',cE:'Closed exits/entries (at the bottom of the list)',cK:'Critical points only (red / yellow)',go:'Check route',
+kR:'Not passable',kY:'Tight / width unknown',kG:'Passable',mapA:'Map',maphint:'Map: drag start, destination and via points with the mouse · click the dark route to add a via point · click a via point to remove it',
+st0:'Enter vehicle dimensions, travel period, start and destination, then click “Check route”.',q:'Search results…',qA:'Search',csv:'CSV export',prn:'Print',
+th_st:'Status',th_road:'Motorway / section',th_art:'Type',th_t0:'Valid in period',th_w:'Remaining width',th_g:'Max. weight',tb0:'No check run yet.',
+disc:'<b>Note:</b> Data source is the open traffic data interface of Autobahn GmbH des Bundes (verkehr.autobahn.de), routing via openrouteservice, weight-restricted bridges from the GST viewer of Autobahn GmbH. For bridges along the route, please check whether the route actually crosses the structure. Remaining width and weight are read from the roadworks descriptions and are sometimes missing. Section and roadworks descriptions come from Autobahn GmbH and are in German. Federal motorways only. This check replaces neither the permit (VEMAGS) nor the haulier’s own route survey.',
+foot:'Route check by Polish Permits',
+L_BE:'Belgium',L_DK:'Denmark',L_FR:'France',L_LU:'Luxembourg',L_NL:'Netherlands',L_AT:'Austria',L_PL:'Poland',L_CH:'Switzerland',L_CZ:'Czech Republic',
+gx:'GÜG',approx:'(approximate location)',adr:'Address',gxT:'Border crossing',delV:'Remove via point',glFrom:'Entering Germany from …',fa:'Motorway',fs:'Other',none:'(Nothing selected)',place:'Place or address',addV:'+ Add via point',
+wS:'Start',wZ:'Destination',wV:'Via point',eNF:'Place “{0}” not found',eGX:'Please choose a border crossing for “{0}”.',eNoPos:'No location stored for {0} yet.',eEnter:'Please fill in “{0}”.',
+sGeo:'Looking up places …',sRoute:'Calculating route …',noteNoDims:' · Note: no route was found with these dimensions. The route was calculated without dimension limits – please check it especially carefully.',eHttp:'Routing service: HTTP {0}',
+rInfo:'Route {0} km via {1}',noA:'no motorway',rm:'Remove {0}',noSel:'No motorway selected yet.',
+b_all:'closed to all traffic',b_gst:'closed to abnormal loads requiring a permit',b_aloneY:'solo crossing of the structure from {0} t',b_aloneG:'solo crossing only from {0} t',b_wEnter:'max. {0} t – enter weight',b_wR:'max. {0} t < vehicle {1} t',b_wG:'max. {0} t ≥ vehicle {1} t',b_chk:'Check restriction',b_axR:'axle load max. {0} t < {1} t',b_axY:'check axle load (max. {0} t)',
+r_exit:'Exit or entry closed – main carriageway open',r_closed:'Carriageway closed',r_wUnk:'Remaining width not stated',r_wR:'Remaining width {0} m < vehicle {1} m',r_wY:'Remaining width {0} m only just above {1} m',r_gR:'permitted gross weight {0} t < {1} t',
+opp:'opposite direction (based on section geometry) – status would be: {0}',open:'open',perm:'permanent',noTime:'no time given',
+s_noA:'The route does not use a motorway.',s_needA:'Please enter at least one motorway.',s_load:'Loading roadworks for {0} …',s_loadN:'Loading roadworks … {0} of {1}',s_brErr:' · bridge data could not be loaded',s_fail:'Check failed: ',
+brOn:'Bridge restrictions are shown',brOff:'Bridge restrictions are hidden',
+e_n:'{0} entries',e_onR:'on the route',e_on:'on {0}',e_per:' in the period {0} to {1}',e_br:' · including {0} weight-restricted bridges',e_opp:' · {0} in opposite direction (grey)',e_exit:' · {0} closed exits/entries (bottom)',e_at:' · as of {0}',
+st_r:'Not passable',st_y:'Check',st_g:'Passable',st_s:'Closed',st_a:'Exit closed',st_o:'Opposite direction',
+bau:'Roadworks',bauT:'Roadworks – not passable for this vehicle',bauL:'Roadworks – not passable',
+a_Dauer:'Long-term',a_Tag:'Day',a_Nacht:'Night','a_Tag/Nacht':'Day/night',a_Sperrung:'Closure',a_Abfahrt:'Exit','a_Brücke':'Bridge',
+planned:'planned',more:'+ {0} more',axle:'Axle {0} t',none2:'No entries for this selection.',
+pBr:'Bridge',pRestr:'Restriction',pChk:'Please check whether the route crosses this structure.',pW:'Remaining width',
+mapErr:'Map could not be loaded.',attr:'© OpenStreetMap contributors · Data: Autobahn GmbH des Bundes',pt:'Map point',clickAdd:'Click to add a via point',rmWp:'Remove via point',
+csvH:'Status|Reason|Motorway|Section|Direction|Type|Time windows|Width m|Weight t|km/h',csvNeed:'Run a check first.',roadsErr:'Motorway list could not be loaded. Please check your internet connection.'}
+};
+const LOC={de:'de-DE',pl:'pl-PL',en:'en-GB'};
+let lang=(()=>{try{const u=new URLSearchParams(location.search).get('lang');if(I18N[u])return u;const s=localStorage.getItem('rp-lang');if(I18N[s])return s}catch(e){}const n=(navigator.language||'de').slice(0,2).toLowerCase();return I18N[n]?n:'de'})();
+const tr=(k,...a)=>String(I18N[lang][k]??I18N.de[k]??k).replace(/\{(\d)\}/g,(_,i)=>a[i]);
+const nf=v=>v==null?'':Number(v).toLocaleString(LOC[lang]);
 const ORS='https://api.heigit.org';
 const NEAR=120; // max. Abstand Baustelle–Route in Metern
 const API='https://verkehr.autobahn.de/o/autobahn/';
 const BR_URL='https://services-eu1.arcgis.com/46eZsDVh7oveCuwo/arcgis/rest/services/lastbeschr%C3%A4nkte_Br%C3%BCcken/FeatureServer/0/query?where=1%3D1&outFields=Bauwerksname,Beschr%C3%A4nkung,Teilbauwerks_ID_Nummer&returnGeometry=true&outSR=4326&f=json';
 const GX=window.GX||[]; // Liste in grenzuebergaenge.js
-const LAND={BE:'Belgien',DK:'Dänemark',FR:'Frankreich',LU:'Luxemburg',NL:'Niederlande',AT:'Österreich',PL:'Polen',CH:'Schweiz',CZ:'Tschechien'};
-const gxLabel=g=>`GÜG ${g[0]} | ${g[1]} | ${g[2]}`+(g[5]?' (Lage ungefähr)':'');
+const LANDS=['BE','DK','FR','LU','NL','AT','PL','CH','CZ'];
+const gxLabel=g=>`GÜG ${g[0]} | ${g[1]} | ${g[2]}`+(g[5]?' '+tr('approx'):'');
 const gxCmp=(a,b)=>a[1].localeCompare(b[1],'de',{numeric:false})||a[2].localeCompare(b[2],'de');
 
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const num=s=>s==null||s===''?null:parseFloat(String(s).replace(',','.'));
 const COL={r:'#ed2024',y:'#f2b705',g:'#2fb35a',s:'#ed2024',a:'#6b6b6b',o:'#8a8a8a'};
-const STXT={r:'Nicht passierbar',y:'Prüfen',g:'Passierbar',s:'Gesperrt',a:'Abfahrt gesperrt',o:'Gegenrichtung'};
+const STXT=new Proxy({},{get:(o,k)=>tr('st_'+String(k))});
+const ART=a=>tr('a_'+a);
 let roads=[],sel=[],items=[],shown=[],sortKey='st',sortDir=1,map=null,layer=null,mkLayer=null,lines={};
-let mode='R',route=null,routeInfo='',busy=false,bridges=null,brErr='';const coords={},rwCache={};
+let mode='R',route=null,routeInfo=null,busy=false,bridges=null,brErr='';const coords={},rwCache={};
 const newWp=t=>({t,m:'adr',txt:'',c:null,gl:'',gi:-1,fa:true,fs:true});
 let wps=[newWp('S'),newWp('Z')];
 
@@ -233,7 +337,7 @@ $('mR').onclick=()=>setMode('R');$('mA').onclick=()=>setMode('A');
 
 // ---------- Wegpunkte (Seitenleiste) ----------
 const pinTxt=(w,i)=>w.t==='S'?'S':w.t==='Z'?'Z':String(i);
-function wpTitle(w){return w.t==='S'?'Start':w.t==='Z'?'Ziel':'Zwischenziel'}
+function wpTitle(w){return tr(w.t==='S'?'wS':w.t==='Z'?'wZ':'wV')}
 function gxOptions(w){
   return GX.map((g,i)=>[g,i]).filter(([g])=>g[0]===w.gl&&(g[1].startsWith('A ')?w.fa:w.fs)).sort((a,b)=>gxCmp(a[0],b[0]))
     .map(([g,i])=>`<option value="${i}"${i==w.gi?' selected':''}>${esc(gxLabel(g))}</option>`).join('');
@@ -242,14 +346,14 @@ function renderWps(){
   let v=0;
   $('wps').innerHTML=wps.map((w,i)=>{
     const n=w.t==='V'?++v:0, lab=pinTxt(w,n);
-    const tog=w.t!=='V'?`<div class="mini"><button type="button" data-a="m" data-i="${i}" data-v="adr" class="${w.m==='adr'?'on':''}">Adresse</button><button type="button" data-a="m" data-i="${i}" data-v="gx" class="${w.m==='gx'?'on':''}">Grenzübergang</button></div>`:`<button type="button" class="del" data-a="del" data-i="${i}" aria-label="Zwischenziel entfernen">×</button>`;
+    const tog=w.t!=='V'?`<div class="mini"><button type="button" data-a="m" data-i="${i}" data-v="adr" class="${w.m==='adr'?'on':''}">${tr('adr')}</button><button type="button" data-a="m" data-i="${i}" data-v="gx" class="${w.m==='gx'?'on':''}">${tr('gxT')}</button></div>`:`<button type="button" class="del" data-a="del" data-i="${i}" aria-label="${tr('delV')}">×</button>`;
     const body=w.m==='gx'?`
-      <select data-a="gl" data-i="${i}" aria-label="Grenzübertritt von"><option value="">Grenzübertritt von …</option>${Object.entries(LAND).map(([k,n])=>`<option value="${k}"${w.gl===k?' selected':''}>${n}</option>`).join('')}</select>
-      <div class="gxf"><label class="chk"><input type="checkbox" data-a="fa" data-i="${i}"${w.fa?' checked':''}> Autobahn</label><label class="chk"><input type="checkbox" data-a="fs" data-i="${i}"${w.fs?' checked':''}> Sonstige</label></div>
-      <select data-a="gi" data-i="${i}" aria-label="Grenzübergang"><option value="-1">(Keine Auswahl getroffen)</option>${w.gl?gxOptions(w):''}</select>`
-      :`<input data-a="txt" data-i="${i}" list="dl${i}" value="${esc(w.txt)}" placeholder="Ort oder Adresse" autocomplete="off" aria-label="${wpTitle(w)}"><datalist id="dl${i}"></datalist>`;
+      <select data-a="gl" data-i="${i}" aria-label="${tr('glFrom')}"><option value="">${tr('glFrom')}</option>${LANDS.map(k=>`<option value="${k}"${w.gl===k?' selected':''}>${tr('L_'+k)}</option>`).join('')}</select>
+      <div class="gxf"><label class="chk"><input type="checkbox" data-a="fa" data-i="${i}"${w.fa?' checked':''}> ${tr('fa')}</label><label class="chk"><input type="checkbox" data-a="fs" data-i="${i}"${w.fs?' checked':''}> ${tr('fs')}</label></div>
+      <select data-a="gi" data-i="${i}" aria-label="${tr('gxT')}"><option value="-1">${tr('none')}</option>${w.gl?gxOptions(w):''}</select>`
+      :`<input data-a="txt" data-i="${i}" list="dl${i}" value="${esc(w.txt)}" placeholder="${tr('place')}" autocomplete="off" aria-label="${wpTitle(w)}"><datalist id="dl${i}"></datalist>`;
     const add=w.t!=='Z'?'':'';
-    return `<div class="wp"><div class="wph"><span class="pin ${w.t}">${lab}</span><b>${wpTitle(w)}</b>${tog}</div>${body}</div>`+(i===wps.length-2?`<button type="button" class="lnk" id="addv">+ Zwischenziel hinzufügen</button>`:'');
+    return `<div class="wp"><div class="wph"><span class="pin ${w.t}">${lab}</span><b>${wpTitle(w)}</b>${tog}</div>${body}</div>`+(i===wps.length-2?`<button type="button" class="lnk" id="addv">${tr('addV')}</button>`:'');
   }).join('');
 }
 $('wps').addEventListener('click',e=>{
@@ -270,40 +374,41 @@ let acT;
 $('wps').addEventListener('input',e=>{
   const el=e.target;if(el.dataset.a!=='txt')return;const i=+el.dataset.i,w=wps[i];w.txt=el.value;w.c=null;save();
   const v=el.value.trim();clearTimeout(acT);if(v.length<3||coords[v])return;
-  acT=setTimeout(async()=>{try{const j=await fetch(`${ORS}/pelias/v1/autocomplete?text=${encodeURIComponent(v)}&size=6${GEO}`,{headers:ORSH}).then(r=>r.json());
+  acT=setTimeout(async()=>{try{const j=await fetch(`${ORS}/pelias/v1/autocomplete?text=${encodeURIComponent(v)}&size=6${geoQ()}`,{headers:ORSH}).then(r=>r.json());
     const dl=$('dl'+i);if(dl)dl.innerHTML=(j.features||[]).map(f=>{coords[f.properties.label]=f.geometry.coordinates;return`<option value="${esc(f.properties.label)}">`}).join('')}catch(err){}},350);
 });
 
 // ---------- Ortssuche / Routing (openrouteservice) ----------
 const ORSH={Authorization:ORS_KEY};
-const GEO='&lang=de&boundary.country=DE,AT,CH,NL,BE,LU,FR,DK,PL,CZ';
+const GEO0='&boundary.country=DE,AT,CH,NL,BE,LU,FR,DK,PL,CZ';
+const geoQ=()=>'&lang='+lang+GEO0;
 async function geocode(txt){
   if(coords[txt])return coords[txt];
-  const j=await fetch(`${ORS}/pelias/v1/search?text=${encodeURIComponent(txt)}&size=1${GEO}`,{headers:ORSH}).then(r=>r.json());
-  const f=j.features?.[0];if(!f)throw new Error(`Ort „${txt}“ nicht gefunden`);return coords[txt]=f.geometry.coordinates;
+  const j=await fetch(`${ORS}/pelias/v1/search?text=${encodeURIComponent(txt)}&size=1${geoQ()}`,{headers:ORSH}).then(r=>r.json());
+  const f=j.features?.[0];if(!f)throw new Error(tr('eNF',txt));return coords[txt]=f.geometry.coordinates;
 }
 async function resolve(w){
   if(w.c)return w.c;
-  if(w.m==='gx'){const g=GX[w.gi];if(!g)throw new Error(`Bitte beim ${wpTitle(w)} einen Grenzübergang wählen.`);if(g[3]==null)throw new Error(`Für ${gxLabel(g)} ist noch keine Lage hinterlegt.`);return w.c=[g[4],g[3]]}
-  if(!w.txt.trim())throw new Error(`Bitte ${wpTitle(w)} eingeben.`);
+  if(w.m==='gx'){const g=GX[w.gi];if(!g)throw new Error(tr('eGX',wpTitle(w)));if(g[3]==null)throw new Error(tr('eNoPos',gxLabel(g)));return w.c=[g[4],g[3]]}
+  if(!w.txt.trim())throw new Error(tr('eEnter',wpTitle(w)));
   return w.c=await geocode(w.txt.trim());
 }
 async function calcRoute(){
   wps=wps.filter(w=>w.t!=='V'||w.c||w.txt.trim());renderWps();
-  status('Suche Orte …');const c=[];for(const w of wps)c.push(await resolve(w));
+  status(tr('sGeo'));const c=[];for(const w of wps)c.push(await resolve(w));
   const body={coordinates:c,radiuses:c.map(()=>-1),instructions:true,language:'de'};
   const rs={width:num($('vb').value),length:num($('vl').value),weight:num($('vg').value)};
-  const withDims=$('cR').checked;let note='';
+  const withDims=$('cR').checked;let note=false;
   if(withDims){body.options={vehicle_type:'hgv',profile_params:{restrictions:Object.fromEntries(Object.entries(rs).filter(([k,v])=>v>0))}}}
-  status('Berechne Route …');
+  status(tr('sRoute'));
   const go=b=>fetch(`${ORS}/openrouteservice/v2/directions/driving-hgv/geojson`,{method:'POST',headers:{...ORSH,'Content-Type':'application/json'},body:JSON.stringify(b)});
   let r=await go(body),j=await r.json();
-  if(!r.ok&&withDims){delete body.options;r=await go(body);j=await r.json();note=' · Hinweis: Mit diesen Maßen fand der Routendienst keine Route. Die Route wurde ohne Maßbeschränkung berechnet, bitte besonders sorgfältig prüfen.'}
-  if(!r.ok)throw new Error(j.error?.message||j.error||`Routendienst: HTTP ${r.status}`);
+  if(!r.ok&&withDims){delete body.options;r=await go(body);j=await r.json();note=true}
+  if(!r.ok)throw new Error(j.error?.message||j.error||tr('eHttp',r.status));
   const f=j.features[0],steps=f.properties.segments.flatMap(s=>s.steps||[]);
   const abs=[...new Set(steps.flatMap(s=>[...(s.name||'').matchAll(/\bA ?(\d{1,3}[a-z]?)\b/g)].map(m=>'A'+m[1])))].filter(a=>!roads.length||roads.includes(a));
   route=f.geometry.coordinates;prepRoute();
-  routeInfo=`Route ${(f.properties.summary.distance/1000).toLocaleString('de-DE',{maximumFractionDigits:0})} km über ${abs.join(', ')||'keine Autobahn'}${note}`;
+  routeInfo={km:f.properties.summary.distance/1000,abs,note};
   return abs;
 }
 
@@ -342,7 +447,7 @@ function onRoute(it){
 
 // ---------- Autobahnen manuell ----------
 function renderChips(){
-  $('chips').innerHTML=sel.length?sel.map(r=>`<span class="chip">${esc(r)}<button type="button" data-r="${esc(r)}" aria-label="${esc(r)} entfernen">×</button></span>`).join(''):'<span class="hint">Noch keine Autobahn gewählt.</span>';
+  $('chips').innerHTML=sel.length?sel.map(r=>`<span class="chip">${esc(r)}<button type="button" data-r="${esc(r)}" aria-label="${esc(tr('rm',r))}">×</button></span>`).join(''):`<span class="hint">${tr('noSel')}</span>`;
 }
 function addRoads(txt){
   txt.split(/[,;\s]+/).map(s=>s.trim().toUpperCase().replace(/^A\s{0,3}/,'A')).filter(Boolean).forEach(r=>{
@@ -439,29 +544,29 @@ async function loadBridges(){
 }
 function rateBridge(it,veh){
   const p=it.bk,why=[];let s='g';
-  if(p.kind==='all'){s='r';why.push('für jeglichen Verkehr gesperrt')}
-  else if(p.kind==='gst'){s='r';why.push('für genehmigungspflichtige Schwertransporte gesperrt')}
-  else if(p.kind==='alone'){if(veh.g&&p.thr!=null&&veh.g>=p.thr){s='y';why.push(`Alleinfahrt auf dem Bauwerk ab ${p.thr} t`)}else why.push(`Alleinfahrt erst ab ${p.thr} t`)}
-  else if(p.kind==='w'){if(!veh.g){s='y';why.push(`max. ${p.lim} t – Gewicht eingeben`)}else if(veh.g>p.lim){s='r';why.push(`max. ${p.lim} t < Fahrzeug ${veh.g} t`)}else why.push(`max. ${p.lim} t ≥ Fahrzeug ${veh.g} t`)}
-  else{s='y';why.push('Beschränkung prüfen')}
-  if(p.ax!=null){if(veh.ax&&veh.ax>p.ax){s='r';why.push(`Achslast max. ${p.ax} t < ${veh.ax} t`)}else if(!veh.ax){if(s==='g')s='y';why.push(`Achslast max. ${p.ax} t prüfen`)}}
+  if(p.kind==='all'){s='r';why.push(tr('b_all'))}
+  else if(p.kind==='gst'){s='r';why.push(tr('b_gst'))}
+  else if(p.kind==='alone'){if(veh.g&&p.thr!=null&&veh.g>=p.thr){s='y';why.push(tr('b_aloneY',p.thr))}else why.push(tr('b_aloneG',p.thr))}
+  else if(p.kind==='w'){if(!veh.g){s='y';why.push(tr('b_wEnter',p.lim))}else if(veh.g>p.lim){s='r';why.push(tr('b_wR',p.lim,veh.g))}else why.push(tr('b_wG',p.lim,veh.g))}
+  else{s='y';why.push(tr('b_chk'))}
+  if(p.ax!=null){if(veh.ax&&veh.ax>p.ax){s='r';why.push(tr('b_axR',p.ax,veh.ax))}else if(!veh.ax){if(s==='g')s='y';why.push(tr('b_axY',p.ax))}}
   return{s,why};
 }
 
 function rate(it,veh){
   if(it.br)return rateBridge(it,veh);
   const why=[];let s='g';
-  if(it.art==='Abfahrt')return{s:'a',why:['Ab- bzw. Auffahrt gesperrt – Hauptfahrbahn befahrbar']};
-  if(it.blocked){return{s:'s',why:['Fahrbahn gesperrt']}}
-  if(it.w==null){s='y';why.push('Restbreite nicht angegeben')}
-  else if(it.w<veh.b){s='r';why.push(`Restbreite ${it.w} m < Fahrzeug ${veh.b} m`)}
-  else if(it.w<veh.b+veh.z){s='y';why.push(`Restbreite ${it.w} m nur knapp über ${veh.b} m`)}
-  if(it.g!=null&&veh.g&&it.g<veh.g){s='r';why.push(`zul. Gesamtgewicht ${it.g} t < ${veh.g} t`)}
+  if(it.art==='Abfahrt')return{s:'a',why:[tr('r_exit')]};
+  if(it.blocked){return{s:'s',why:[tr('r_closed')]}}
+  if(it.w==null){s='y';why.push(tr('r_wUnk'))}
+  else if(it.w<veh.b){s='r';why.push(tr('r_wR',it.w,veh.b))}
+  else if(it.w<veh.b+veh.z){s='y';why.push(tr('r_wY',it.w,veh.b))}
+  if(it.g!=null&&veh.g&&it.g<veh.g){s='r';why.push(tr('r_gR',it.g,veh.g))}
   return{s,why};
 }
 
-const fmt=d=>d.getFullYear()>2200?'offen':d.toLocaleString('de-DE',{weekday:'short',day:'2-digit',month:'2-digit',year:'2-digit',hour:'2-digit',minute:'2-digit'});
-const fmtW=w=>w.perm?'dauerhaft':w.unk?'keine Zeitangabe':`${fmt(w.s)} – ${fmt(w.e)}`;
+const fmt=d=>d.getFullYear()>2200?tr('open'):d.toLocaleString(LOC[lang],{weekday:'short',day:'2-digit',month:'2-digit',year:'2-digit',hour:'2-digit',minute:'2-digit'});
+const fmtW=w=>w.perm?tr('perm'):w.unk?tr('noTime'):`${fmt(w.s)} – ${fmt(w.e)}`;
 
 // ---------- Prüfung ----------
 async function loadRoad(r){
@@ -477,21 +582,21 @@ async function loadRoad(r){
 async function run(){
   if(busy)return;busy=true;save();
   try{
-    route=null;routeInfo='';
+    route=null;routeInfo=null;
     if(mode==='R'){sel=await calcRoute();renderChips();save()}
-    if(!sel.length){status(mode==='R'?'Die Route nutzt keine Autobahn.':'Bitte mindestens eine Autobahn eintragen.',true);items=[];shown=[];draw();return}
+    if(!sel.length){status(tr(mode==='R'?'s_noA':'s_needA'),true);items=[];shown=[];draw();return}
     let done=0;const all=[];
-    status(`Lade Baustellen für ${sel.join(', ')} …`);
-    await Promise.all(sel.map(async r=>{(await loadRoad(r)).forEach(x=>all.push(x));status(`Lade Baustellen … ${++done} von ${sel.length}`)}));
-    brErr='';if(route&&$('cB').checked){try{(await loadBridges()).forEach(x=>all.push(x))}catch(err){brErr=' · Brückendaten konnten nicht geladen werden'}}
+    status(tr('s_load',sel.join(', ')));
+    await Promise.all(sel.map(async r=>{(await loadRoad(r)).forEach(x=>all.push(x));status(tr('s_loadN',++done,sel.length))}));
+    brErr='';if(route&&$('cB').checked){try{(await loadBridges()).forEach(x=>all.push(x))}catch(err){brErr='x'}}
     const seen=new Set();items=all.filter(x=>!seen.has(x.id)&&seen.add(x.id));
     evaluate();
-  }catch(err){status('Prüfung fehlgeschlagen: '+err.message,true)}
+  }catch(err){status(tr('s_fail')+err.message,true)}
   finally{busy=false}
 }
 $('f').addEventListener('submit',e=>{e.preventDefault();run()});
 ['cD','cT','cN','cS','cE','cK','cG','vb','vg','va'].forEach(k=>$(k).addEventListener('change',()=>{save();if(items.length)evaluate()}));
-const syncB=()=>{const on=$('cB').checked;$('bB').classList.toggle('on',on);$('bB').setAttribute('aria-pressed',on);$('bB').title=on?'Brückenbeschränkungen werden angezeigt':'Brückenbeschränkungen ausgeblendet'};
+const syncB=()=>{const on=$('cB').checked;$('bB').classList.toggle('on',on);$('bB').setAttribute('aria-pressed',on);$('bB').title=tr(on?'brOn':'brOff')};
 $('bB').onclick=()=>{$('cB').checked=!$('cB').checked;syncB();save();if(route)run()};
 $('q').addEventListener('input',()=>items.length&&render());
 
@@ -501,13 +606,14 @@ function evaluate(){
   if(route)items.forEach(it=>{it.onR=onRoute(it)});
   const cg=$('cG').checked;
   shown=items.map(it=>{const inr=it.ws.filter(w=>w.e>a&&w.s<b);const rr=rate(it,veh);
-      if(route&&cg&&it.onR==='opp'){rr.why=['andere Fahrtrichtung (laut Linienverlauf) – Status wäre: '+STXT[rr.s],...rr.why];rr.s='o'}
+      if(route&&cg&&it.onR==='opp'){rr.why=[tr('opp',STXT[rr.s]),...rr.why];rr.s='o'}
       return{...it,inr,...rr}})
     .filter(it=>it.inr.length&&on[it.art]&&(!$('cK').checked||!['g','o','a'].includes(it.s))&&(!route||it.onR));
   const c={r:0,y:0,g:0,s:0,o:0,a:0};shown.forEach(x=>c[x.s]++);
   $('nR').textContent=c.r;$('nY').textContent=c.y;$('nG').textContent=c.g;$('nS').textContent=c.s;
   const nb=shown.filter(x=>x.br).length,no=c.o;
-  status(`${routeInfo?routeInfo+' · ':''}${shown.length} Einträge ${route?'auf der Route':'auf '+sel.join(', ')} im Zeitraum ${fmt(a)} bis ${fmt(b)}${route&&$('cB').checked?` · davon ${nb} lastbeschränkte Brücken`:''}${no?` · ${no} in Gegenrichtung (grau)`:''}${c.a?` · ${c.a} gesperrte Ab-/Auffahrten (unten)`:''}${brErr} · Stand ${new Date().toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'})} Uhr`);
+  const ri=routeInfo?tr('rInfo',routeInfo.km.toLocaleString(LOC[lang],{maximumFractionDigits:0}),routeInfo.abs.join(', ')||tr('noA'))+(routeInfo.note?tr('noteNoDims'):'')+' · ':'';
+  status(`${ri}${tr('e_n',shown.length)} ${route?tr('e_onR'):tr('e_on',sel.join(', '))}${tr('e_per',fmt(a),fmt(b))}${route&&$('cB').checked?tr('e_br',nb):''}${no?tr('e_opp',no):''}${c.a?tr('e_exit',c.a):''}${brErr?tr('s_brErr'):''}${tr('e_at',new Date().toLocaleTimeString(LOC[lang],{hour:'2-digit',minute:'2-digit'}))}`);
   render();draw();
 }
 
@@ -515,36 +621,36 @@ function evaluate(){
 const IC_BAU='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5 23.6 22H.4z" fill="#fff" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/><path d="M12 5.4 19.6 19.4H4.4z" fill="#f2b705" stroke="#ed2024" stroke-width="2" stroke-linejoin="round"/><circle cx="11.6" cy="9.6" r="1.25"/><path d="M11 11.2l-2.3 3.6-1.6 3h1.5l1.3-2.4 1.4 1.1.4 1.6h1.4l-.5-2.3-1.5-1.3 1-1.6 1.3 1.2 2.5 3.9h1.2l-2.8-4.4-1.9-2.3z"/><path d="M5.6 18.4c.8-1.1 1.6-1.1 2.3 0zM15.6 18.4c.9-1.3 2-1.3 2.9 0z"/></svg>';
 const IC_ZZ='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#fff"/><circle cx="12" cy="12" r="7.6" fill="#fff" stroke="#ed2024" stroke-width="3.6"/></svg>';
 const isBau=x=>!x.br&&x.s==='r';
-const tagHtml=x=>x.s==='s'?`<span class="tag t-s" title="Fahrbahn gesperrt">${IC_ZZ}Gesperrt</span>`:isBau(x)?`<span class="tag t-r" title="Baustelle – für dieses Fahrzeug nicht passierbar">${IC_BAU}Baustelle</span>`:`<span class="tag t-${x.s}">${STXT[x.s]}</span>`;
-const labTxt=x=>isBau(x)?'Baustelle – nicht passierbar':STXT[x.s];
+const tagHtml=x=>x.s==='s'?`<span class="tag t-s" title="${tr('r_closed')}">${IC_ZZ}${STXT.s}</span>`:isBau(x)?`<span class="tag t-r" title="${tr('bauT')}">${IC_BAU}${tr('bau')}</span>`:`<span class="tag t-${x.s}">${STXT[x.s]}</span>`;
+const labTxt=x=>isBau(x)?tr('bauL'):STXT[x.s];
 const ORD={s:0,r:1,y:2,g:3,a:4,o:5};
 function render(){
   const q=$('q').value.toLowerCase();
-  const rows=shown.filter(x=>!q||[x.road,x.sect,x.dir,x.art,...x.desc].join(' ').toLowerCase().includes(q));
+  const rows=shown.filter(x=>!q||[x.road,x.sect,x.dir,x.art,ART(x.art),...x.desc].join(' ').toLowerCase().includes(q));
   const key=x=>sortKey==='st'?ORD[x.s]:sortKey==='t0'?+x.inr[0].s:sortKey==='road'?x.road.replace(/\d+/,n=>n.padStart(4,'0'))+x.sect:x[sortKey]??9e9;
   const grp=x=>x.s==='o'?2:x.s==='a'?1:0; // Abfahrten und Gegenrichtung immer unten
   rows.sort((p,q)=>(grp(p)-grp(q))||(key(p)>key(q)?1:key(p)<key(q)?-1:0)*sortDir);
   $('tb').innerHTML=rows.length?rows.map(x=>`<tr data-id="${esc(x.id)}"${x.s==='o'||x.s==='a'?' class="opp"':''}>
     <td>${tagHtml(x)}<div class="sub">${esc(x.why.join('; '))}</div></td>
-    <td><b>${esc(x.road)}</b> ${esc(x.sect)}<div class="sub">${esc(x.dir)}</div></td>
-    <td><span class="art">${esc(x.art)}</span>${x.future?'<div class="sub">geplant</div>':''}</td>
-    <td>${x.inr.slice(0,3).map(w=>`<div class="win">${esc(fmtW(w))}</div>`).join('')}${x.inr.length>3?`<div class="sub">+ ${x.inr.length-3} weitere</div>`:''}</td>
-    <td class="n">${x.w!=null?esc(x.w.toLocaleString('de-DE'))+' m':'–'}</td>
-    <td class="n">${x.g!=null?esc(x.g.toLocaleString('de-DE'))+' t':'–'}${x.br&&x.bk.ax!=null?`<div class="sub">Achse ${esc(x.bk.ax.toLocaleString('de-DE'))} t</div>`:''}</td>
-    <td class="n">${x.v??'–'}</td></tr>`).join(''):'<tr><td colspan="7" class="sub">Keine Einträge für diese Auswahl.</td></tr>';
+    <td><b>${esc(x.br?tr('pBr'):x.road)}</b> ${esc(x.sect)}<div class="sub">${esc(x.dir)}</div></td>
+    <td><span class="art">${esc(ART(x.art))}</span>${x.future?`<div class="sub">${tr('planned')}</div>`:''}</td>
+    <td>${x.inr.slice(0,3).map(w=>`<div class="win">${esc(fmtW(w))}</div>`).join('')}${x.inr.length>3?`<div class="sub">${tr('more',x.inr.length-3)}</div>`:''}</td>
+    <td class="n">${x.w!=null?esc(nf(x.w))+' m':'–'}</td>
+    <td class="n">${x.g!=null?esc(nf(x.g))+' t':'–'}${x.br&&x.bk.ax!=null?`<div class="sub">${tr('axle',esc(nf(x.bk.ax)))}</div>`:''}</td>
+    <td class="n">${x.v??'–'}</td></tr>`).join(''):`<tr><td colspan="7" class="sub">${tr('none2')}</td></tr>`;
 }
 document.querySelector('thead').addEventListener('click',e=>{const k=e.target.closest('th')?.dataset.s;if(!k)return;sortDir=sortKey===k?-sortDir:1;sortKey=k;render()});
 $('tb').addEventListener('click',e=>{const id=e.target.closest('tr')?.dataset.id;const l=id&&lines[id];if(l&&map){map.fitBounds(l.getBounds?l.getBounds():L.latLngBounds([l.getLatLng()]),{maxZoom:14});l.openPopup();$('map').scrollIntoView({behavior:'smooth',block:'center'})}});
 
 // ---------- Karte ----------
-let fitNext=true;
+let fitNext=true,curAttr='';
 function initMap(){
-  if(!window.L){$('map').innerHTML='<p style="padding:16px">Karte konnte nicht geladen werden.</p>';return}
+  if(!window.L){$('map').innerHTML=`<p style="padding:16px">${tr('mapErr')}</p>`;return}
   map=L.map('map').setView([51.2,10.4],6);
-  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'© OpenStreetMap-Mitwirkende · Daten: Autobahn GmbH des Bundes'}).addTo(map);
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:tr('attr')}).addTo(map);curAttr=tr('attr');
   layer=L.layerGroup().addTo(map);mkLayer=L.layerGroup().addTo(map);
 }
-const ptLabel=ll=>`Kartenpunkt ${ll.lat.toFixed(5)}, ${ll.lng.toFixed(5)}`;
+const ptLabel=ll=>`${tr('pt')} ${ll.lat.toFixed(5)}, ${ll.lng.toFixed(5)}`;
 function insertVia(ll){
   if(!route||busy)return;
   const ci=nearest([ll.lng,ll.lat],1e9).i;let pos=1;
@@ -557,7 +663,7 @@ function drawMarkers(){
     const m=L.marker([w.c[1],w.c[0]],{draggable:true,zIndexOffset:1000,icon:L.divIcon({className:'',html:`<div class="mk" style="background:${w.t==='S'?'#2fb35a':w.t==='Z'?'#ed2024':'#555'}">${lab}</div>`,iconSize:[28,28],iconAnchor:[14,14]})}).addTo(mkLayer);
     const name=w.m==='gx'&&GX[w.gi]?gxLabel(GX[w.gi]):w.txt;
     m.bindTooltip(`${wpTitle(w)}: ${esc(name)}`);
-    if(w.t==='V'){const box=document.createElement('div');box.innerHTML=`<b>Zwischenziel ${lab}</b><br>${esc(name)}<br>`;const bt=document.createElement('button');bt.className='popbtn';bt.textContent='Wegpunkt entfernen';bt.onclick=()=>{wps.splice(i,1);renderWps();fitNext=false;run()};box.appendChild(bt);m.bindPopup(box)}
+    if(w.t==='V'){const box=document.createElement('div');box.innerHTML=`<b>${tr('wV')} ${lab}</b><br>${esc(name)}<br>`;const bt=document.createElement('button');bt.className='popbtn';bt.textContent=tr('rmWp');bt.onclick=()=>{wps.splice(i,1);renderWps();fitNext=false;run()};box.appendChild(bt);m.bindPopup(box)}
     m.on('dragend',()=>{const ll=m.getLatLng();w.c=[ll.lng,ll.lat];w.m='adr';w.txt=ptLabel(ll);renderWps();fitNext=false;run()});
   });
 }
@@ -567,11 +673,11 @@ function draw(){
     const pts=route.map(c=>[c[1],c[0]]);
     L.polyline(pts,{color:'#fff',weight:10,opacity:.8,interactive:false}).addTo(layer);
     const rl=L.polyline(pts,{color:'#262626',weight:6,opacity:.8}).addTo(layer);
-    rl.bindTooltip('Klicken für neuen Wegpunkt',{sticky:true});rl.on('click',e=>{L.DomEvent.stop(e);insertVia(e.latlng)});
+    rl.bindTooltip(tr('clickAdd'),{sticky:true});rl.on('click',e=>{L.DomEvent.stop(e);insertVia(e.latlng)});
     if(fitNext)map.fitBounds(rl.getBounds(),{padding:[30,30]});
   }
   [...shown].sort((a,b)=>ORD[b.s]-ORD[a.s]).forEach(x=>{
-    const pop=x.br?`<b>Brücke: ${esc(x.sect)}</b><br>Beschränkung: ${esc(x.dir)}<br><b>${STXT[x.s]}</b><br>${esc(x.why.join('; '))}<br><span style="opacity:.7">Bitte prüfen, ob die Route über dieses Bauwerk führt.</span>`:`<b>${esc(x.road)} ${esc(x.sect)}</b><br>${esc(x.dir)}<br><b>${labTxt(x)}</b> · ${esc(x.art)}<br>${esc(x.why.join('; '))}<br>Restbreite: ${x.w!=null?esc(x.w)+' m':'–'}<br>${x.inr.slice(0,2).map(w=>esc(fmtW(w))).join('<br>')}`;
+    const pop=x.br?`<b>${tr('pBr')}: ${esc(x.sect)}</b><br>${tr('pRestr')}: ${esc(x.dir)}<br><b>${STXT[x.s]}</b><br>${esc(x.why.join('; '))}<br><span style="opacity:.7">${tr('pChk')}</span>`:`<b>${esc(x.road)} ${esc(x.sect)}</b><br>${esc(x.dir)}<br><b>${labTxt(x)}</b> · ${esc(ART(x.art))}<br>${esc(x.why.join('; '))}<br>${tr('pW')}: ${x.w!=null?esc(x.w)+' m':'–'}<br>${x.inr.slice(0,2).map(w=>esc(fmtW(w))).join('<br>')}`;
     let l;
     if(x.geo?.type==='LineString'&&x.geo.coordinates?.length>1){l=L.polyline(x.geo.coordinates.map(c=>[c[1],c[0]]),x.s==='o'||x.s==='a'?{color:COL[x.s],weight:4,opacity:.7,dashArray:'6 6'}:{color:COL[x.s],weight:x.s==='g'?4:7,opacity:.95,dashArray:x.s==='s'?'14 7':null})}
     else if(x.br){l=L.marker([x.lat,x.lng],{zIndexOffset:500,icon:L.divIcon({className:'',html:`<div class="brk" style="background:${COL[x.s]}">B</div>`,iconSize:[24,24],iconAnchor:[12,12]})})}
@@ -587,22 +693,35 @@ function status(t,err){$('st').textContent=t;$('st').className='status'+(err?' e
 
 // ---------- Export ----------
 $('csv').onclick=()=>{
-  if(!shown.length){status('Erst eine Prüfung durchführen.',true);return}
+  if(!shown.length){status(tr('csvNeed'),true);return}
   const q=s=>'"'+String(s??'').replace(/"/g,'""')+'"';
-  const head=['Status','Grund','Autobahn','Abschnitt','Richtung','Art','Zeitfenster','Restbreite m','Gewicht t','km/h'];
-  const rows=shown.map(x=>[labTxt(x),x.why.join('; '),x.road,x.sect,x.dir,x.art,x.inr.map(fmtW).join(' | '),x.w,x.g,x.v].map(v=>q(typeof v==='number'?String(v).replace('.',','):v)).join(';'));
+  const head=tr('csvH').split('|');
+  const rows=shown.map(x=>[labTxt(x),x.why.join('; '),x.br?tr('pBr'):x.road,x.sect,x.dir,ART(x.art),x.inr.map(fmtW).join(' | '),x.w,x.g,x.v].map(v=>q(typeof v==='number'?(lang==='en'?String(v):String(v).replace('.',',')):v)).join(';'));
   const blob=new Blob(['\ufeff'+[head.map(q).join(';'),...rows].join('\r\n')],{type:'text/csv;charset=utf-8'});
   const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`routenpruefung_${sel.join('-')}_${new Date().toISOString().slice(0,10)}.csv`;a.click();
 };
 $('prn').onclick=()=>window.print();
 
 // ---------- Start ----------
-load();syncB();$('zr').onchange();setMode(mode);renderWps();renderChips();initMap();
+function applyLang(l){
+  lang=I18N[l]?l:'de';try{localStorage.setItem('rp-lang',lang)}catch(e){}
+  document.documentElement.lang=lang;document.title=tr('title');
+  document.querySelectorAll('[data-t]').forEach(e=>{e.innerHTML=tr(e.dataset.t)});
+  document.querySelectorAll('[data-tp]').forEach(e=>{e.placeholder=tr(e.dataset.tp)});
+  document.querySelectorAll('[data-ta]').forEach(e=>{e.setAttribute('aria-label',tr(e.dataset.ta))});
+  document.querySelectorAll('.lang button').forEach(b=>{const on=b.dataset.lang===lang;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
+  try{const u=new URL(location.href);u.searchParams.set('lang',lang);history.replaceState(null,'',u)}catch(e){}
+  if(map&&curAttr){map.attributionControl.removeAttribution(curAttr);curAttr=tr('attr');map.attributionControl.addAttribution(curAttr)}
+  syncB();renderWps();renderChips();
+  if(items.length){fitNext=false;evaluate()}else if(!busy)status(tr('st0'));
+}
+document.querySelector('.lang').addEventListener('click',e=>{const b=e.target.closest('button[data-lang]');if(b&&b.dataset.lang!==lang)applyLang(b.dataset.lang)});
+load();syncB();$('zr').onchange();setMode(mode);initMap();applyLang(lang);
 fetch(API).then(r=>r.json()).then(j=>{
   roads=(j.roads||[]).map(s=>s.trim()).filter(Boolean);
   $('roads').innerHTML=roads.map(r=>`<option value="${esc(r)}">`).join('');
   sel=sel.filter(r=>roads.includes(r));renderChips();
-}).catch(()=>status('Autobahnliste konnte nicht geladen werden. Bitte Internetverbindung prüfen.',true));
+}).catch(()=>status(tr('roadsErr'),true));
 }
 </script>
 </body>
