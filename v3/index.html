@@ -94,6 +94,9 @@ footer{border-top:1px solid #222;color:#bdbdbd;text-align:center;font-size:14px;
 .leaflet-bar a{background:#1b1b1b;color:#fff;border-color:#333}
 .mk{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font:700 13px Montserrat,sans-serif;color:#fff;border:3px solid #fff;box-shadow:0 1px 6px rgba(0,0,0,.7);cursor:grab}
 .brk{width:24px;height:24px;border-radius:6px;display:grid;place-items:center;font:700 12px Montserrat,sans-serif;color:#fff;border:2px solid #fff;box-shadow:0 1px 5px rgba(0,0,0,.6)}
+.tgl{width:100%;min-height:42px;border-radius:999px;border:1px solid #3a3a3a;background:#0b0b0b;color:#bbb;font:600 13px Montserrat,sans-serif;padding:8px 10px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}
+.tgl::before{content:"";width:10px;height:10px;border-radius:50%;background:#555;flex:none}
+.tgl.on{background:var(--red);border-color:var(--red);color:#fff}.tgl.on::before{background:#fff}
 .popbtn{margin-top:6px;background:var(--red);color:#fff;border:0;border-radius:999px;padding:5px 12px;font:600 12px Montserrat,sans-serif;cursor:pointer}
 @media(max-width:900px){.wrap{grid-template-columns:minmax(0,1fr)}.sum{grid-template-columns:repeat(2,minmax(0,1fr))}#map{height:380px}.hcontact{display:none}.brand{border:0;padding:0}}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 10px;padding-inline-start:8.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mut)}.stack td:empty{display:none}.brand .wm{font-size:24px}.brand svg{width:44px;height:44px}}
@@ -116,8 +119,8 @@ footer{border-top:1px solid #222;color:#bdbdbd;text-align:center;font-size:14px;
     <div><label for="vl">Länge (m)</label><input id="vl" type="number" step="0.1" min="0" value="25"></div>
     <div><label for="vg">Gewicht (t)</label><input id="vg" type="number" step="0.1" min="0" value="60"></div>
   </div>
-  <div class="g2" style="margin-top:10px"><div><label for="vz">Zuschlag Breite (m)</label><input id="vz" type="number" step="0.05" min="0" value="0.25"></div><div><label for="va">Max. Achslast (t)</label><input id="va" type="number" step="0.1" min="0" placeholder="optional"></div></div>
-  <p class="hint">Liegt die Restbreite unter Breite + Zuschlag, wird die Stelle gelb markiert.</p>
+  <div class="g2" style="margin-top:10px"><div><label for="va">Max. Achslast (t)</label><input id="va" type="number" step="0.1" min="0" placeholder="optional"></div><div><label for="bB">Brücken</label><button type="button" id="bB" class="tgl on" aria-pressed="true">Brückenbeschränkungen</button></div></div>
+  <p class="hint">Der Brücken-Button blendet die lastbeschränkten Brücken auf der Route ein oder aus.</p>
 
   <h2>2. Zeitraum der Fahrt</h2>
   <select id="zr">
@@ -160,7 +163,7 @@ footer{border-top:1px solid #222;color:#bdbdbd;text-align:center;font-size:14px;
   <label class="chk"><input type="checkbox" id="cT" checked> Tagesbaustellen</label>
   <label class="chk"><input type="checkbox" id="cN" checked> Nachtbaustellen</label>
   <label class="chk"><input type="checkbox" id="cS" checked> Sperrungen</label>
-  <label class="chk"><input type="checkbox" id="cB" checked> Lastbeschränkte Brücken</label>
+  <input type="checkbox" id="cB" checked hidden>
   <label class="chk"><input type="checkbox" id="cK"> Nur kritische Stellen (rot / gelb)</label>
 
   <button class="pri" type="submit">Route prüfen</button>
@@ -217,7 +220,7 @@ const newWp=t=>({t,m:'adr',txt:'',c:null,gl:'',gi:-1,fa:true,fs:true});
 let wps=[newWp('S'),newWp('Z')];
 
 // ---------- Speicher ----------
-const keep=['vb','vl','vg','vz','va','cB','zr','von','bis','cD','cT','cN','cS','cK','cR','cG'];
+const keep=['vb','vl','vg','va','cB','zr','von','bis','cD','cT','cN','cS','cK','cR','cG'];
 function save(){try{const o={sel,mode,wps};keep.forEach(k=>{const e=$(k);o[k]=e.type==='checkbox'?e.checked:e.value});localStorage.setItem('rp-sst3',JSON.stringify(o))}catch(e){}}
 function load(){try{const o=JSON.parse(localStorage.getItem('rp-sst3')||'null');if(!o)return;keep.forEach(k=>{const e=$(k);if(o[k]==null)return;if(e.type==='checkbox')e.checked=o[k];else e.value=o[k]});sel=o.sel||[];mode=o.mode||'R';if(Array.isArray(o.wps)&&o.wps.length>=2)wps=o.wps}catch(e){}}
 
@@ -475,12 +478,13 @@ async function run(){
   finally{busy=false}
 }
 $('f').addEventListener('submit',e=>{e.preventDefault();run()});
-['cD','cT','cN','cS','cK','cG','vb','vg','vz','va'].forEach(k=>$(k).addEventListener('change',()=>{save();if(items.length)evaluate()}));
-$('cB').addEventListener('change',()=>{save();if(route)run()});
+['cD','cT','cN','cS','cK','cG','vb','vg','va'].forEach(k=>$(k).addEventListener('change',()=>{save();if(items.length)evaluate()}));
+const syncB=()=>{const on=$('cB').checked;$('bB').classList.toggle('on',on);$('bB').setAttribute('aria-pressed',on);$('bB').title=on?'Brückenbeschränkungen werden angezeigt':'Brückenbeschränkungen ausgeblendet'};
+$('bB').onclick=()=>{$('cB').checked=!$('cB').checked;syncB();save();if(route)run()};
 $('q').addEventListener('input',()=>items.length&&render());
 
 function evaluate(){
-  const[a,b]=range(),veh={b:num($('vb').value)||0,g:num($('vg').value),z:num($('vz').value)||0,ax:num($('va').value)};
+  const[a,b]=range(),veh={b:num($('vb').value)||0,g:num($('vg').value),z:0,ax:num($('va').value)};
   const on={Dauer:$('cD').checked,Tag:$('cT').checked,Nacht:$('cN').checked,'Tag/Nacht':$('cT').checked||$('cN').checked,Sperrung:$('cS').checked,'Brücke':$('cB').checked};
   if(route)items.forEach(it=>{it.onR=onRoute(it)});
   shown=items.map(it=>{const inr=it.ws.filter(w=>w.e>a&&w.s<b);return{...it,inr,...rate(it,veh)}})
@@ -571,7 +575,7 @@ $('csv').onclick=()=>{
 $('prn').onclick=()=>window.print();
 
 // ---------- Start ----------
-load();$('zr').onchange();setMode(mode);renderWps();renderChips();initMap();
+load();syncB();$('zr').onchange();setMode(mode);renderWps();renderChips();initMap();
 fetch(API).then(r=>r.json()).then(j=>{
   roads=(j.roads||[]).map(s=>s.trim()).filter(Boolean);
   $('roads').innerHTML=roads.map(r=>`<option value="${esc(r)}">`).join('');
