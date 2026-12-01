@@ -78,6 +78,8 @@ th{background:#1e1e1e;color:#fff;font:500 14px Oswald,sans-serif;letter-spacing:
 td.n{text-align:right;white-space:nowrap}
 tr:hover td{background:#1c1c1c}tr{cursor:pointer}
 .tag{display:inline-block;border-radius:999px;padding:2px 9px;font-size:11.5px;font-weight:700;white-space:nowrap;color:#fff}
+.t-o{background:#3a3a3a;color:#ddd}
+tr.opp td{opacity:.55}
 .t-r{background:var(--red)}.t-y{background:var(--yel);color:#1d1600}.t-g{background:var(--grn)}.t-s{background:#fff;color:#111}
 .art{font-size:11.5px;border:1px solid #3a3a3a;border-radius:999px;padding:1px 8px;white-space:nowrap;color:#ddd}
 .sub{color:var(--mut);font-size:12px}
@@ -143,7 +145,7 @@ footer{border-top:1px solid #222;color:#bdbdbd;text-align:center;font-size:14px;
   <div id="boxR">
     <div id="wps"></div>
     <label class="chk" style="margin-top:6px"><input type="checkbox" id="cR" checked> Route mit Fahrzeugmaßen berechnen</label>
-    <label class="chk"><input type="checkbox" id="cG" checked> Gegenrichtung ausblenden</label>
+    <label class="chk"><input type="checkbox" id="cG" checked> Gegenrichtung erkennen (grau markieren)</label>
     <p class="hint">Lkw-Profil. Gezeigt werden nur Baustellen direkt auf der Route. Punkte lassen sich auf der Karte verschieben.</p>
   </div>
   <div id="boxA" style="display:none">
@@ -199,7 +201,7 @@ footer{border-top:1px solid #222;color:#bdbdbd;text-align:center;font-size:14px;
 const ORS_KEY='eyJvcmciOiI1YjNjZTM1OTc4NTExMTAwMDFjZjYyNDgiLCJpZCI6IjVmZDRjNDc5ZjBkZDQ3NTM4NTc1NWY4YjI3Y2MyZjRiIiwiaCI6Im11cm11cjY0In0=';
 // =============================================================================
 const ORS='https://api.heigit.org';
-const NEAR=80; // max. Abstand Baustelle–Route in Metern
+const NEAR=120; // max. Abstand Baustelle–Route in Metern
 const API='https://verkehr.autobahn.de/o/autobahn/';
 const BR_URL='https://services-eu1.arcgis.com/46eZsDVh7oveCuwo/arcgis/rest/services/lastbeschr%C3%A4nkte_Br%C3%BCcken/FeatureServer/0/query?where=1%3D1&outFields=Bauwerksname,Beschr%C3%A4nkung,Teilbauwerks_ID_Nummer&returnGeometry=true&outSR=4326&f=json';
 const GX=window.GX||[]; // Liste in grenzuebergaenge.js
@@ -210,8 +212,8 @@ const gxCmp=(a,b)=>a[1].localeCompare(b[1],'de',{numeric:false})||a[2].localeCom
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const num=s=>s==null||s===''?null:parseFloat(String(s).replace(',','.'));
-const COL={r:'#ed2024',y:'#f2b705',g:'#2fb35a',s:'#222'};
-const STXT={r:'Nicht passierbar',y:'Prüfen',g:'Passierbar',s:'Gesperrt'};
+const COL={r:'#ed2024',y:'#f2b705',g:'#2fb35a',s:'#222',o:'#8a8a8a'};
+const STXT={r:'Nicht passierbar',y:'Prüfen',g:'Passierbar',s:'Gesperrt',o:'Gegenrichtung'};
 let roads=[],sel=[],items=[],shown=[],sortKey='st',sortDir=1,map=null,layer=null,mkLayer=null,lines={};
 let mode='R',route=null,routeInfo='',busy=false,bridges=null,brErr='';const coords={},rwCache={};
 const newWp=t=>({t,m:'adr',txt:'',c:null,gl:'',gi:-1,fa:true,fs:true});
@@ -319,12 +321,20 @@ function onRoute(it){
   const g=it.geo?.type==='LineString'?it.geo.coordinates:null;
   const pts=g?[g[0],g[Math.floor(g.length/2)],g[g.length-1]]:(it.lat!=null?[[it.lng,it.lat]]:[]);
   const hits=pts.map(p=>nearest(p)).filter(n=>n.d<=NEAR);if(!hits.length)return false;
-  if($('cG').checked&&g&&g.length>1){
-    const a=P(...g[0]),b=P(...g[g.length-1]);if(Math.hypot(b[0]-a[0],b[1]-a[1])<30)return true;
-    const i=hits[0].i,r1=RP[Math.max(0,i-3)],r2=RP[Math.min(RP.length-1,i+4)];
-    let d=Math.abs(brg(a,b)-brg(r1,r2));if(d>Math.PI)d=2*Math.PI-d;if(d>Math.PI*0.6)return false;
+  if(g&&g.length>1){
+    // Richtung lokal am Berührungspunkt vergleichen (Baustellenlinie vs. Route)
+    let same=0,opp=0;
+    for(const p of [g[0],g[Math.floor(g.length/2)],g[g.length-1]]){
+      const n=nearest(p);if(n.d>NEAR)continue;
+      let k=0,best=1e18;for(let j=0;j<g.length;j++){const q=g[j],dd=(q[0]-p[0])**2+(q[1]-p[1])**2;if(dd<best){best=dd;k=j}}
+      const ga=P(...g[Math.max(0,k-2)]),gb=P(...g[Math.min(g.length-1,k+2)]);if(Math.hypot(gb[0]-ga[0],gb[1]-ga[1])<20)continue;
+      const r1=RP[Math.max(0,n.i-2)],r2=RP[Math.min(RP.length-1,n.i+3)];
+      let d=Math.abs(brg(ga,gb)-brg(r1,r2));if(d>Math.PI)d=2*Math.PI-d;
+      if(d>Math.PI*0.6)opp++;else same++;
+    }
+    if(opp>same)return 'opp';
   }
-  return true;
+  return 'on';
 }
 
 // ---------- Autobahnen manuell ----------
@@ -485,22 +495,25 @@ function evaluate(){
   const[a,b]=range(),veh={b:num($('vb').value)||0,g:num($('vg').value),z:0,ax:num($('va').value)};
   const on={Dauer:$('cD').checked,Tag:$('cT').checked,Nacht:$('cN').checked,'Tag/Nacht':$('cT').checked||$('cN').checked,Sperrung:$('cS').checked,'Brücke':$('cB').checked};
   if(route)items.forEach(it=>{it.onR=onRoute(it)});
-  shown=items.map(it=>{const inr=it.ws.filter(w=>w.e>a&&w.s<b);return{...it,inr,...rate(it,veh)}})
-    .filter(it=>it.inr.length&&on[it.art]&&(!$('cK').checked||it.s!=='g')&&(!route||it.onR));
-  const c={r:0,y:0,g:0,s:0};shown.forEach(x=>c[x.s]++);
+  const cg=$('cG').checked;
+  shown=items.map(it=>{const inr=it.ws.filter(w=>w.e>a&&w.s<b);const rr=rate(it,veh);
+      if(route&&cg&&it.onR==='opp'){rr.why=['andere Fahrtrichtung (laut Linienverlauf) – Status wäre: '+STXT[rr.s],...rr.why];rr.s='o'}
+      return{...it,inr,...rr}})
+    .filter(it=>it.inr.length&&on[it.art]&&(!$('cK').checked||(it.s!=='g'&&it.s!=='o'))&&(!route||it.onR));
+  const c={r:0,y:0,g:0,s:0,o:0};shown.forEach(x=>c[x.s]++);
   $('nR').textContent=c.r;$('nY').textContent=c.y;$('nG').textContent=c.g;$('nS').textContent=c.s;
-  const nb=shown.filter(x=>x.br).length;
-  status(`${routeInfo?routeInfo+' · ':''}${shown.length} Einträge ${route?'auf der Route':'auf '+sel.join(', ')} im Zeitraum ${fmt(a)} bis ${fmt(b)}${route&&$('cB').checked?` · davon ${nb} lastbeschränkte Brücken`:''}${brErr} · Stand ${new Date().toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'})} Uhr`);
+  const nb=shown.filter(x=>x.br).length,no=c.o;
+  status(`${routeInfo?routeInfo+' · ':''}${shown.length} Einträge ${route?'auf der Route':'auf '+sel.join(', ')} im Zeitraum ${fmt(a)} bis ${fmt(b)}${route&&$('cB').checked?` · davon ${nb} lastbeschränkte Brücken`:''}${no?` · ${no} in Gegenrichtung (grau)`:''}${brErr} · Stand ${new Date().toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'})} Uhr`);
   render();draw();
 }
 
-const ORD={s:0,r:1,y:2,g:3};
+const ORD={s:0,r:1,y:2,g:3,o:4};
 function render(){
   const q=$('q').value.toLowerCase();
   const rows=shown.filter(x=>!q||[x.road,x.sect,x.dir,x.art,...x.desc].join(' ').toLowerCase().includes(q));
   const key=x=>sortKey==='st'?ORD[x.s]:sortKey==='t0'?+x.inr[0].s:sortKey==='road'?x.road.replace(/\d+/,n=>n.padStart(4,'0'))+x.sect:x[sortKey]??9e9;
   rows.sort((p,q)=>(key(p)>key(q)?1:key(p)<key(q)?-1:0)*sortDir);
-  $('tb').innerHTML=rows.length?rows.map(x=>`<tr data-id="${esc(x.id)}">
+  $('tb').innerHTML=rows.length?rows.map(x=>`<tr data-id="${esc(x.id)}"${x.s==='o'?' class="opp"':''}>
     <td><span class="tag t-${x.s}">${STXT[x.s]}</span><div class="sub">${esc(x.why.join('; '))}</div></td>
     <td><b>${esc(x.road)}</b> ${esc(x.sect)}<div class="sub">${esc(x.dir)}</div></td>
     <td><span class="art">${esc(x.art)}</span>${x.future?'<div class="sub">geplant</div>':''}</td>
@@ -549,7 +562,7 @@ function draw(){
   [...shown].sort((a,b)=>ORD[b.s]-ORD[a.s]).forEach(x=>{
     const pop=x.br?`<b>Brücke: ${esc(x.sect)}</b><br>Beschränkung: ${esc(x.dir)}<br><b>${STXT[x.s]}</b><br>${esc(x.why.join('; '))}<br><span style="opacity:.7">Bitte prüfen, ob die Route über dieses Bauwerk führt.</span>`:`<b>${esc(x.road)} ${esc(x.sect)}</b><br>${esc(x.dir)}<br><b>${STXT[x.s]}</b> · ${esc(x.art)}<br>${esc(x.why.join('; '))}<br>Restbreite: ${x.w!=null?esc(x.w)+' m':'–'}<br>${x.inr.slice(0,2).map(w=>esc(fmtW(w))).join('<br>')}`;
     let l;
-    if(x.geo?.type==='LineString'&&x.geo.coordinates?.length>1){l=L.polyline(x.geo.coordinates.map(c=>[c[1],c[0]]),{color:COL[x.s],weight:x.s==='g'?4:7,opacity:.95})}
+    if(x.geo?.type==='LineString'&&x.geo.coordinates?.length>1){l=L.polyline(x.geo.coordinates.map(c=>[c[1],c[0]]),x.s==='o'?{color:COL.o,weight:4,opacity:.7,dashArray:'6 6'}:{color:COL[x.s],weight:x.s==='g'?4:7,opacity:.95})}
     else if(x.br){l=L.marker([x.lat,x.lng],{zIndexOffset:500,icon:L.divIcon({className:'',html:`<div class="brk" style="background:${COL[x.s]}">B</div>`,iconSize:[24,24],iconAnchor:[12,12]})})}
     else if(x.lat!=null){l=L.circleMarker([x.lat,x.lng],{radius:7,color:'#fff',weight:2,fillColor:COL[x.s],fillOpacity:1})}
     if(!l)return;l.bindPopup(pop).addTo(layer);lines[x.id]=l;
