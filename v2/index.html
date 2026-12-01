@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Routenprüfung Schwertransport · Polish Permits</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0c0c0c;--card:#151515;--card2:#1b1b1b;--line:#2a2a2a;--head:#262626;--ink:#f2f2f2;--mut:#a3a3a3;--red:#ed2024;--yel:#f2b705;--grn:#2fb35a;--gry:#6b6b6b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Montserrat,system-ui,sans-serif}
+a{color:#fff}
+header{background:var(--head);border-bottom:1px solid #333}
+.hbar{max-width:1500px;margin:auto;display:flex;align-items:center;gap:28px;padding:14px max(3vw,16px);flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;padding-right:28px;border-right:1px solid #3a3a3a}
+.brand .wm{font:500 30px/0.92 Oswald,sans-serif;letter-spacing:.5px;text-transform:uppercase}
+.brand .wm span{display:block}.brand .wm .r{color:var(--red)}
+.brand svg{width:58px;height:58px}
+.htxt{flex:1}
+.htxt h1{font:600 26px/1.1 Oswald,sans-serif;margin:0;letter-spacing:.3px}
+.htxt p{margin:4px 0 0;color:#cfcfcf;font-size:14px}
+.hcontact{font-size:14px;color:#ddd;text-align:right}
+.hcontact b{color:#fff;font-weight:600}
+.hero{background:repeating-linear-gradient(135deg,#3a3a3a 0 2px,#444 2px 9px);border-bottom:3px solid var(--red)}
+.hero div{max-width:1500px;margin:auto;padding:22px max(3vw,16px)}
+.hero h2{font:500 clamp(30px,4.2vw,52px)/1.05 Oswald,sans-serif;margin:0;color:#fff}
+.hero p{margin:8px 0 0;max-width:70ch;color:#eee}
+.wrap{display:grid;grid-template-columns:380px minmax(0,1fr);gap:16px;padding:18px max(3vw,16px);max-width:1500px;margin:auto}
+aside{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:18px;align-self:start;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+aside h2{font:500 17px/1.2 Oswald,sans-serif;text-transform:uppercase;letter-spacing:.6px;margin:20px 0 10px;padding-top:16px;border-top:1px solid var(--line)}
+aside h2:first-child{margin-top:0;padding-top:0;border:0}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+label{display:block;font-size:12.5px;font-weight:600;color:#cfcfcf;margin-bottom:3px}
+input,select{width:100%;font:15px Montserrat,sans-serif;padding:9px 11px;border-radius:8px;border:1px solid #333;background:#0b0b0b;color:#fff;min-height:42px}
+input::placeholder{color:#777}
+input:focus,select:focus,button:focus-visible{outline:2px solid var(--red);outline-offset:1px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.chip{background:#262626;color:#fff;border:1px solid #3a3a3a;border-radius:999px;padding:3px 6px 3px 12px;font-weight:600;display:flex;align-items:center;gap:4px}
+.chip button{border:0;background:none;color:#fff;font-size:18px;line-height:1;cursor:pointer;padding:0 4px}
+.add{display:flex;gap:6px}.add button{flex:none}
+.chk{display:flex;align-items:center;gap:9px;font-size:14px;font-weight:500;color:#e6e6e6;margin:7px 0;cursor:pointer}
+.chk input{width:18px;height:18px;min-height:0;accent-color:var(--red)}
+button.pri{width:100%;margin-top:18px;background:var(--red);color:#fff;border:0;border-radius:999px;font:600 16px Montserrat,sans-serif;padding:13px;cursor:pointer;box-shadow:0 6px 18px rgba(237,32,36,.3)}
+button.pri:hover{background:#d4161a}
+button.sec{background:#1f1f1f;color:#fff;border:1px solid #3a3a3a;border-radius:999px;font:600 14px Montserrat,sans-serif;padding:8px 16px;cursor:pointer;min-height:42px}
+button.sec:hover{border-color:var(--red)}
+button.lnk{background:none;border:1px dashed #555;color:#ddd;border-radius:8px;font:600 14px Montserrat,sans-serif;padding:8px 10px;cursor:pointer;width:100%;margin:4px 0 8px}
+button.lnk:hover{border-color:var(--red);color:#fff}
+.hint{font-size:12px;color:var(--mut);margin:6px 0 0}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:#0b0b0b;border:1px solid #333;border-radius:999px;padding:3px;margin-bottom:12px}
+.seg button{border:0;background:none;color:#bbb;font:600 13.5px Montserrat,sans-serif;padding:8px 4px;border-radius:999px;cursor:pointer;min-height:38px}
+.seg button.on{background:var(--red);color:#fff}
+.wp{background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:9px 10px 10px;margin-bottom:8px}
+.wph{display:flex;align-items:center;gap:8px;margin-bottom:7px}
+.wph b{font:500 14px Oswald,sans-serif;letter-spacing:.4px;text-transform:uppercase;flex:1}
+.pin{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font:700 12px Montserrat,sans-serif;color:#fff;border:2px solid #fff;flex:none}
+.pin.S{background:#2fb35a}.pin.V{background:#555}.pin.Z{background:var(--red)}
+.mini{display:flex;background:#0b0b0b;border:1px solid #333;border-radius:999px;padding:2px}
+.mini button{border:0;background:none;color:#bbb;font:600 11.5px Montserrat,sans-serif;padding:4px 9px;border-radius:999px;cursor:pointer}
+.mini button.on{background:#fff;color:#111}
+.del{border:0;background:none;color:#ddd;font-size:20px;line-height:1;cursor:pointer;padding:0 4px}
+.gxf{display:flex;gap:14px;margin:7px 0 5px}.gxf .chk{margin:0;font-size:13px}
+main{display:grid;gap:16px;align-content:start}
+.sum{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.k{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;border-top:4px solid var(--gry)}
+.k b{display:block;font:500 34px/1 Oswald,sans-serif}.k span{font-size:12.5px;color:var(--mut);font-weight:500}
+.k.r{border-top-color:var(--red)}.k.y{border-top-color:var(--yel)}.k.g{border-top-color:var(--grn)}.k.s{border-top-color:#fff}
+#map{height:520px;border-radius:12px;border:1px solid var(--line);background:#1a1a1a}
+.maphint{font-size:12.5px;color:var(--mut);margin-top:-8px}
+.status{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;color:#d6d6d6}
+.status.err{color:#ff6b6e;border-color:#5a1d1e}
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.tools input{max-width:280px;border-radius:999px}
+.tbl{background:var(--card);border-radius:12px;overflow-x:auto;border:1px solid var(--line)}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th,td{padding:10px 12px;text-align:left;border-bottom:1px solid #242424;vertical-align:top}
+th{background:#1e1e1e;color:#fff;font:500 14px Oswald,sans-serif;letter-spacing:.4px;text-transform:uppercase;position:sticky;top:0;cursor:pointer;white-space:nowrap}
+td.n{text-align:right;white-space:nowrap}
+tr:hover td{background:#1c1c1c}tr{cursor:pointer}
+.tag{display:inline-block;border-radius:999px;padding:2px 9px;font-size:11.5px;font-weight:700;white-space:nowrap;color:#fff}
+.t-r{background:var(--red)}.t-y{background:var(--yel);color:#1d1600}.t-g{background:var(--grn)}.t-s{background:#fff;color:#111}
+.art{font-size:11.5px;border:1px solid #3a3a3a;border-radius:999px;padding:1px 8px;white-space:nowrap;color:#ddd}
+.sub{color:var(--mut);font-size:12px}
+.win{white-space:nowrap;font-size:12.5px}
+.disc{font-size:12.5px;color:#cfcfcf;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--red);border-radius:12px;padding:12px 16px}
+footer{border-top:1px solid #222;color:#bdbdbd;text-align:center;font-size:14px;padding:22px 16px;margin-top:10px}
+.leaflet-container{background:#1a1a1a}
+.leaflet-popup-content-wrapper,.leaflet-popup-tip{background:#181818;color:#eee;border:1px solid #333}
+.leaflet-popup-content{font:13px/1.45 Montserrat,sans-serif}
+.leaflet-tooltip{background:#181818;color:#eee;border:1px solid #333;font:12px Montserrat,sans-serif}
+.leaflet-control-attribution{background:rgba(0,0,0,.6)!important;color:#aaa}.leaflet-control-attribution a{color:#ddd}
+.leaflet-bar a{background:#1b1b1b;color:#fff;border-color:#333}
+.mk{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font:700 13px Montserrat,sans-serif;color:#fff;border:3px solid #fff;box-shadow:0 1px 6px rgba(0,0,0,.7);cursor:grab}
+.popbtn{margin-top:6px;background:var(--red);color:#fff;border:0;border-radius:999px;padding:5px 12px;font:600 12px Montserrat,sans-serif;cursor:pointer}
+@media(max-width:900px){.wrap{grid-template-columns:minmax(0,1fr)}.sum{grid-template-columns:repeat(2,minmax(0,1fr))}#map{height:380px}.hcontact{display:none}.brand{border:0;padding:0}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 10px;padding-inline-start:8.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mut)}.stack td:empty{display:none}.brand .wm{font-size:24px}.brand svg{width:44px;height:44px}}
+@media print{aside,.tools,#map,.maphint,.hero,footer{display:none}.wrap{display:block}body{background:#fff;color:#000}}
+</style>
+</head>
+<body>
+<header><div class="hbar">
+  <a class="brand" href="https://www.polishpermits.com" aria-label="Polish Permits"><span class="wm"><span>Polish</span><span class="r">Permits</span></span><svg viewBox="120 120 322 294" aria-hidden="true"><polygon fill="#fff" points="347.71 267.49 216.61 408.27 216.61 381.73 323 267.49 216.61 153.23 216.61 126.69 347.71 267.49"/><polygon fill="#fff" points="435.56 267.49 304.47 408.27 304.47 381.73 410.86 267.49 304.47 153.23 304.47 126.69 435.56 267.49"/><polygon fill="#ed2024" points="160.21 272.45 246.89 272.45 126.69 398.03 126.69 305.98 160.21 272.45"/><polygon fill="#fff" points="160.18 262.51 126.69 228.98 126.69 136.92 246.89 262.51 160.18 262.51"/></svg></a>
+  <div class="htxt"><h1>Routenprüfung Schwertransport</h1><p>Baustellen und Sperrungen auf deutschen Autobahnen gegen Ihre Fahrzeugmaße prüfen</p></div>
+  <div class="hcontact">Fragen? Rufen Sie an: <b>+48 34.3895.001</b><br>info@polishpermits.com</div>
+</div></header>
+<section class="hero"><div><h2>Routenprüfung</h2><p>Fahrzeugmaße eingeben, Start und Ziel oder Grenzübergang wählen – wir zeigen alle Dauer-, Tages- und Nachtbaustellen auf Ihrer Route.</p></div></section>
+<div class="wrap">
+<aside>
+  <form id="f">
+  <h2>1. Fahrzeug / Ladung</h2>
+  <div class="g3">
+    <div><label for="vb">Breite (m)</label><input id="vb" type="number" step="0.01" min="0" value="3.50" required></div>
+    <div><label for="vl">Länge (m)</label><input id="vl" type="number" step="0.1" min="0" value="25"></div>
+    <div><label for="vg">Gewicht (t)</label><input id="vg" type="number" step="0.1" min="0" value="60"></div>
+  </div>
+  <div style="margin-top:10px"><label for="vz">Sicherheitszuschlag Breite (m)</label><input id="vz" type="number" step="0.05" min="0" value="0.25"></div>
+  <p class="hint">Liegt die Restbreite unter Breite + Zuschlag, wird die Stelle gelb markiert.</p>
+
+  <h2>2. Zeitraum der Fahrt</h2>
+  <select id="zr">
+    <option value="h24">Nächste 24 Stunden</option>
+    <option value="h48">Nächste 48 Stunden</option>
+    <option value="tom">Morgen (0–24 Uhr)</option>
+    <option value="d7" selected>Nächste 7 Tage</option>
+    <option value="d30">Nächste 30 Tage</option>
+    <option value="d90">Nächste 3 Monate</option>
+    <option value="cal">Zeitraum auswählen (Kalender)</option>
+  </select>
+  <div class="g2" id="calbox" style="margin-top:8px;display:none">
+    <div><label for="von">Von</label><input id="von" type="datetime-local"></div>
+    <div><label for="bis">Bis</label><input id="bis" type="datetime-local"></div>
+  </div>
+
+  <h2>3. Strecke</h2>
+  <div class="seg" role="tablist">
+    <button type="button" id="mR" class="on" role="tab">Start / Ziel</button>
+    <button type="button" id="mA" role="tab">Autobahnen manuell</button>
+  </div>
+  <div id="boxR">
+    <div id="wps"></div>
+    <label class="chk" style="margin-top:6px"><input type="checkbox" id="cR" checked> Route mit Fahrzeugmaßen berechnen</label>
+    <label class="chk"><input type="checkbox" id="cG" checked> Gegenrichtung ausblenden</label>
+    <p class="hint">Lkw-Profil. Gezeigt werden nur Baustellen direkt auf der Route. Punkte lassen sich auf der Karte verschieben.</p>
+  </div>
+  <div id="boxA" style="display:none">
+    <div class="add">
+      <input id="ain" list="roads" placeholder="z. B. A7 oder A3, A9" autocomplete="off" aria-label="Autobahn hinzufügen">
+      <button type="button" class="sec" id="aadd">Hinzufügen</button>
+    </div>
+    <datalist id="roads"></datalist>
+    <div class="chips" id="chips"></div>
+    <p class="hint">Alle Autobahnen der geplanten Route eintragen. Mehrere mit Komma trennen.</p>
+  </div>
+
+  <h2>4. Anzeigen</h2>
+  <label class="chk"><input type="checkbox" id="cD" checked> Dauerbaustellen</label>
+  <label class="chk"><input type="checkbox" id="cT" checked> Tagesbaustellen</label>
+  <label class="chk"><input type="checkbox" id="cN" checked> Nachtbaustellen</label>
+  <label class="chk"><input type="checkbox" id="cS" checked> Sperrungen</label>
+  <label class="chk"><input type="checkbox" id="cK"> Nur kritische Stellen (rot / gelb)</label>
+
+  <button class="pri" type="submit">Route prüfen</button>
+  </form>
+</aside>
+
+<main>
+  <div class="sum">
+    <div class="k r"><b id="nR">–</b><span>Nicht passierbar</span></div>
+    <div class="k y"><b id="nY">–</b><span>Knapp / Breite unbekannt</span></div>
+    <div class="k g"><b id="nG">–</b><span>Passierbar</span></div>
+    <div class="k s"><b id="nS">–</b><span>Sperrungen</span></div>
+  </div>
+  <div id="map" role="region" aria-label="Karte"></div>
+  <div class="maphint">Karte: Start, Ziel und Wegpunkte mit der Maus ziehen · Klick auf die weiße Route setzt einen neuen Wegpunkt · Klick auf einen Wegpunkt zum Entfernen</div>
+  <div class="status" id="st">Fahrzeugmaße, Zeitraum sowie Start und Ziel eingeben, dann „Route prüfen“.</div>
+  <div class="tools">
+    <input id="q" type="search" placeholder="In Ergebnissen suchen…" aria-label="Suchen">
+    <div style="display:flex;gap:8px"><button class="sec" id="csv" type="button">CSV-Export</button><button class="sec" id="prn" type="button">Drucken</button></div>
+  </div>
+  <div class="tbl"><table class="stack"><thead><tr>
+    <th data-s="st">Status</th><th data-s="road">Autobahn / Abschnitt</th><th data-s="art">Art</th><th data-s="t0">Gültig im Zeitraum</th>
+    <th data-s="w">Restbreite</th><th data-s="g">Gewicht</th><th data-s="v">km/h</th>
+  </tr></thead><tbody id="tb"><tr><td colspan="7" class="sub">Noch keine Prüfung durchgeführt.</td></tr></tbody></table></div>
+  <div class="disc"><b>Hinweis:</b> Datenquelle ist die offene Verkehrsdaten-Schnittstelle der Autobahn GmbH des Bundes (verkehr.autobahn.de), Routing über openrouteservice. Restbreite und Gewicht werden aus den Baustellenbeschreibungen gelesen und fehlen teilweise. Nur Bundesautobahnen. Die Prüfung ersetzt weder die Genehmigung (VEMAGS) noch die eigene Streckenkontrolle durch den Transportdurchführenden.</div>
+</main>
+</div>
+<footer>Copyright © 2026 | Routenprüfung by Polish Permits · <a href="https://www.polishpermits.com">polishpermits.com</a> · <a href="https://www.permitscloud.com">PermitsCloud</a></footer>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="../grenzuebergaenge.js"></script>
+<script>
+{
+// ===== HIER DEN OPENROUTESERVICE-SCHLÜSSEL EINTRAGEN (account.heigit.org) =====
+const ORS_KEY='eyJvcmciOiI1YjNjZTM1OTc4NTExMTAwMDFjZjYyNDgiLCJpZCI6IjVmZDRjNDc5ZjBkZDQ3NTM4NTc1NWY4YjI3Y2MyZjRiIiwiaCI6Im11cm11cjY0In0=';
+// =============================================================================
+const ORS='https://api.heigit.org';
+const NEAR=80; // max. Abstand Baustelle–Route in Metern
+const API='https://verkehr.autobahn.de/o/autobahn/';
+const GX=window.GX||[]; // Liste in grenzuebergaenge.js
+const LAND={BE:'Belgien',DK:'Dänemark',FR:'Frankreich',LU:'Luxemburg',NL:'Niederlande',AT:'Österreich',PL:'Polen',CH:'Schweiz',CZ:'Tschechien'};
+const gxLabel=g=>`GÜG ${g[0]} | ${g[1]} | ${g[2]}`+(g[5]?' (Lage ungefähr)':'');
+const gxCmp=(a,b)=>a[1].localeCompare(b[1],'de',{numeric:false})||a[2].localeCompare(b[2],'de');
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num=s=>s==null||s===''?null:parseFloat(String(s).replace(',','.'));
+const COL={r:'#ed2024',y:'#f2b705',g:'#2fb35a',s:'#ffffff'};
+const STXT={r:'Nicht passierbar',y:'Prüfen',g:'Passierbar',s:'Gesperrt'};
+let roads=[],sel=[],items=[],shown=[],sortKey='st',sortDir=1,map=null,layer=null,mkLayer=null,lines={};
+let mode='R',route=null,routeInfo='',busy=false;const coords={},rwCache={};
+const newWp=t=>({t,m:'adr',txt:'',c:null,gl:'',gi:-1,fa:true,fs:true});
+let wps=[newWp('S'),newWp('Z')];
+
+// ---------- Speicher ----------
+const keep=['vb','vl','vg','vz','zr','von','bis','cD','cT','cN','cS','cK','cR','cG'];
+function save(){try{const o={sel,mode,wps};keep.forEach(k=>{const e=$(k);o[k]=e.type==='checkbox'?e.checked:e.value});localStorage.setItem('rp-sst3',JSON.stringify(o))}catch(e){}}
+function load(){try{const o=JSON.parse(localStorage.getItem('rp-sst3')||'null');if(!o)return;keep.forEach(k=>{const e=$(k);if(o[k]==null)return;if(e.type==='checkbox')e.checked=o[k];else e.value=o[k]});sel=o.sel||[];mode=o.mode||'R';if(Array.isArray(o.wps)&&o.wps.length>=2)wps=o.wps}catch(e){}}
+
+// ---------- Modus ----------
+function setMode(m){mode=m;$('mR').classList.toggle('on',m==='R');$('mA').classList.toggle('on',m==='A');$('boxR').style.display=m==='R'?'':'none';$('boxA').style.display=m==='A'?'':'none';save()}
+$('mR').onclick=()=>setMode('R');$('mA').onclick=()=>setMode('A');
+
+// ---------- Wegpunkte (Seitenleiste) ----------
+const pinTxt=(w,i)=>w.t==='S'?'S':w.t==='Z'?'Z':String(i);
+function wpTitle(w){return w.t==='S'?'Start':w.t==='Z'?'Ziel':'Zwischenziel'}
+function gxOptions(w){
+  return GX.map((g,i)=>[g,i]).filter(([g])=>g[0]===w.gl&&(g[1].startsWith('A ')?w.fa:w.fs)).sort((a,b)=>gxCmp(a[0],b[0]))
+    .map(([g,i])=>`<option value="${i}"${i==w.gi?' selected':''}>${esc(gxLabel(g))}</option>`).join('');
+}
+function renderWps(){
+  let v=0;
+  $('wps').innerHTML=wps.map((w,i)=>{
+    const n=w.t==='V'?++v:0, lab=pinTxt(w,n);
+    const tog=w.t!=='V'?`<div class="mini"><button type="button" data-a="m" data-i="${i}" data-v="adr" class="${w.m==='adr'?'on':''}">Adresse</button><button type="button" data-a="m" data-i="${i}" data-v="gx" class="${w.m==='gx'?'on':''}">Grenzübergang</button></div>`:`<button type="button" class="del" data-a="del" data-i="${i}" aria-label="Zwischenziel entfernen">×</button>`;
+    const body=w.m==='gx'?`
+      <select data-a="gl" data-i="${i}" aria-label="Grenzübertritt von"><option value="">Grenzübertritt von …</option>${Object.entries(LAND).map(([k,n])=>`<option value="${k}"${w.gl===k?' selected':''}>${n}</option>`).join('')}</select>
+      <div class="gxf"><label class="chk"><input type="checkbox" data-a="fa" data-i="${i}"${w.fa?' checked':''}> Autobahn</label><label class="chk"><input type="checkbox" data-a="fs" data-i="${i}"${w.fs?' checked':''}> Sonstige</label></div>
+      <select data-a="gi" data-i="${i}" aria-label="Grenzübergang"><option value="-1">(Keine Auswahl getroffen)</option>${w.gl?gxOptions(w):''}</select>`
+      :`<input data-a="txt" data-i="${i}" list="dl${i}" value="${esc(w.txt)}" placeholder="Ort oder Adresse" autocomplete="off" aria-label="${wpTitle(w)}"><datalist id="dl${i}"></datalist>`;
+    const add=w.t!=='Z'?'':'';
+    return `<div class="wp"><div class="wph"><span class="pin ${w.t}">${lab}</span><b>${wpTitle(w)}</b>${tog}</div>${body}</div>`+(i===wps.length-2?`<button type="button" class="lnk" id="addv">+ Zwischenziel hinzufügen</button>`:'');
+  }).join('');
+}
+$('wps').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.id==='addv'){wps.splice(wps.length-1,0,newWp('V'));renderWps();save();return}
+  const i=+b.dataset.i,a=b.dataset.a;
+  if(a==='m'){wps[i].m=b.dataset.v;wps[i].c=null;renderWps();save()}
+  if(a==='del'){wps.splice(i,1);renderWps();save();if(route)run()}
+});
+$('wps').addEventListener('change',e=>{
+  const el=e.target,i=+el.dataset.i,a=el.dataset.a;if(isNaN(i))return;const w=wps[i];
+  if(a==='gl'){w.gl=el.value;w.gi=-1;w.c=null;renderWps()}
+  if(a==='fa'||a==='fs'){w[a]=el.checked;renderWps()}
+  if(a==='gi'){w.gi=+el.value;w.c=null}
+  save();
+});
+let acT;
+$('wps').addEventListener('input',e=>{
+  const el=e.target;if(el.dataset.a!=='txt')return;const i=+el.dataset.i,w=wps[i];w.txt=el.value;w.c=null;save();
+  const v=el.value.trim();clearTimeout(acT);if(v.length<3||coords[v])return;
+  acT=setTimeout(async()=>{try{const j=await fetch(`${ORS}/pelias/v1/autocomplete?text=${encodeURIComponent(v)}&size=6${GEO}`,{headers:ORSH}).then(r=>r.json());
+    const dl=$('dl'+i);if(dl)dl.innerHTML=(j.features||[]).map(f=>{coords[f.properties.label]=f.geometry.coordinates;return`<option value="${esc(f.properties.label)}">`}).join('')}catch(err){}},350);
+});
+
+// ---------- Ortssuche / Routing (openrouteservice) ----------
+const ORSH={Authorization:ORS_KEY};
+const GEO='&lang=de&boundary.country=DE,AT,CH,NL,BE,LU,FR,DK,PL,CZ';
+async function geocode(txt){
+  if(coords[txt])return coords[txt];
+  const j=await fetch(`${ORS}/pelias/v1/search?text=${encodeURIComponent(txt)}&size=1${GEO}`,{headers:ORSH}).then(r=>r.json());
+  const f=j.features?.[0];if(!f)throw new Error(`Ort „${txt}“ nicht gefunden`);return coords[txt]=f.geometry.coordinates;
+}
+async function resolve(w){
+  if(w.c)return w.c;
+  if(w.m==='gx'){const g=GX[w.gi];if(!g)throw new Error(`Bitte beim ${wpTitle(w)} einen Grenzübergang wählen.`);if(g[3]==null)throw new Error(`Für ${gxLabel(g)} ist noch keine Lage hinterlegt.`);return w.c=[g[4],g[3]]}
+  if(!w.txt.trim())throw new Error(`Bitte ${wpTitle(w)} eingeben.`);
+  return w.c=await geocode(w.txt.trim());
+}
+async function calcRoute(){
+  wps=wps.filter(w=>w.t!=='V'||w.c||w.txt.trim());renderWps();
+  status('Suche Orte …');const c=[];for(const w of wps)c.push(await resolve(w));
+  const body={coordinates:c,radiuses:c.map(()=>-1),instructions:true,language:'de'};
+  const rs={width:num($('vb').value),length:num($('vl').value),weight:num($('vg').value)};
+  const withDims=$('cR').checked;let note='';
+  if(withDims){body.options={vehicle_type:'hgv',profile_params:{restrictions:Object.fromEntries(Object.entries(rs).filter(([k,v])=>v>0))}}}
+  status('Berechne Route …');
+  const go=b=>fetch(`${ORS}/openrouteservice/v2/directions/driving-hgv/geojson`,{method:'POST',headers:{...ORSH,'Content-Type':'application/json'},body:JSON.stringify(b)});
+  let r=await go(body),j=await r.json();
+  if(!r.ok&&withDims){delete body.options;r=await go(body);j=await r.json();note=' · Hinweis: Mit diesen Maßen fand der Routendienst keine Route. Die Route wurde ohne Maßbeschränkung berechnet, bitte besonders sorgfältig prüfen.'}
+  if(!r.ok)throw new Error(j.error?.message||j.error||`Routendienst: HTTP ${r.status}`);
+  const f=j.features[0],steps=f.properties.segments.flatMap(s=>s.steps||[]);
+  const abs=[...new Set(steps.flatMap(s=>[...(s.name||'').matchAll(/\bA ?(\d{1,3}[a-z]?)\b/g)].map(m=>'A'+m[1])))].filter(a=>!roads.length||roads.includes(a));
+  route=f.geometry.coordinates;prepRoute();
+  routeInfo=`Route ${(f.properties.summary.distance/1000).toLocaleString('de-DE',{maximumFractionDigits:0})} km über ${abs.join(', ')||'keine Autobahn'}${note}`;
+  return abs;
+}
+
+// ---------- Nähe zur Route ----------
+let RP=[];const K0=Math.PI/180*6371000;
+const P=(lon,lat)=>[lon*K0*Math.cos(51*Math.PI/180),lat*K0];
+function prepRoute(){RP=route.map(c=>P(c[0],c[1]))}
+function nearest(pt,lim=NEAR){
+  const[x,y]=P(pt[0],pt[1]);let best=1e18,idx=-1;
+  for(let i=0;i<RP.length-1;i++){const[a,b]=RP[i],[c,d]=RP[i+1];
+    if(Math.min(a,c)-x>lim||x-Math.max(a,c)>lim||Math.min(b,d)-y>lim||y-Math.max(b,d)>lim)continue;
+    const dx=c-a,dy=d-b,L2=dx*dx+dy*dy,t=L2?Math.max(0,Math.min(1,((x-a)*dx+(y-b)*dy)/L2)):0,ex=a+t*dx-x,ey=b+t*dy-y,dd=ex*ex+ey*ey;
+    if(dd<best){best=dd;idx=i}}
+  return{d:Math.sqrt(best),i:idx};
+}
+const brg=(p,q)=>Math.atan2(q[1]-p[1],q[0]-p[0]);
+function onRoute(it){
+  const g=it.geo?.type==='LineString'?it.geo.coordinates:null;
+  const pts=g?[g[0],g[Math.floor(g.length/2)],g[g.length-1]]:(it.lat!=null?[[it.lng,it.lat]]:[]);
+  const hits=pts.map(p=>nearest(p)).filter(n=>n.d<=NEAR);if(!hits.length)return false;
+  if($('cG').checked&&g&&g.length>1){
+    const a=P(...g[0]),b=P(...g[g.length-1]);if(Math.hypot(b[0]-a[0],b[1]-a[1])<30)return true;
+    const i=hits[0].i,r1=RP[Math.max(0,i-3)],r2=RP[Math.min(RP.length-1,i+4)];
+    let d=Math.abs(brg(a,b)-brg(r1,r2));if(d>Math.PI)d=2*Math.PI-d;if(d>Math.PI*0.6)return false;
+  }
+  return true;
+}
+
+// ---------- Autobahnen manuell ----------
+function renderChips(){
+  $('chips').innerHTML=sel.length?sel.map(r=>`<span class="chip">${esc(r)}<button type="button" data-r="${esc(r)}" aria-label="${esc(r)} entfernen">×</button></span>`).join(''):'<span class="hint">Noch keine Autobahn gewählt.</span>';
+}
+function addRoads(txt){
+  txt.split(/[,;\s]+/).map(s=>s.trim().toUpperCase().replace(/^A\s{0,3}/,'A')).filter(Boolean).forEach(r=>{
+    if(/^\d/.test(r))r='A'+r;
+    const hit=roads.find(x=>x.toUpperCase()===r);
+    if(hit&&!sel.includes(hit))sel.push(hit);
+  });
+  renderChips();save();
+}
+$('aadd').onclick=()=>{addRoads($('ain').value);$('ain').value=''};
+$('ain').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('aadd').click()}});
+$('chips').addEventListener('click',e=>{const r=e.target.dataset.r;if(r){sel=sel.filter(x=>x!==r);renderChips();save()}});
+$('zr').onchange=()=>{$('calbox').style.display=$('zr').value==='cal'?'grid':'none';save()};
+
+// ---------- Zeitraum ----------
+function range(){
+  const now=new Date(),d=new Date(now),H=3600e3,v=$('zr').value;
+  if(v==='h24')return[now,new Date(+now+24*H)];
+  if(v==='h48')return[now,new Date(+now+48*H)];
+  if(v==='tom'){d.setHours(24,0,0,0);return[d,new Date(+d+24*H)]}
+  if(v==='d7')return[now,new Date(+now+7*24*H)];
+  if(v==='d30')return[now,new Date(+now+30*24*H)];
+  if(v==='d90')return[now,new Date(+now+90*24*H)];
+  const a=$('von').value?new Date($('von').value):now,b=$('bis').value?new Date($('bis').value):new Date(+a+24*H);
+  return[a,b];
+}
+const dt=(d,t)=>{const[D,M,Y]=d.split('.').map(Number),[h,m]=(t||'00:00').split(':').map(Number);return new Date(2000+(Y%100),M-1,D,h,m)};
+const WD={sonntag:0,montag:1,dienstag:2,mittwoch:3,donnerstag:4,freitag:5,samstag:6};
+
+// Zeitfenster aus Beschreibung lesen
+function windows(desc,x){
+  const w=[],txt=desc.join('\n');let m;
+  const b=txt.match(/Beginn:\s*(\d\d\.\d\d\.\d\d)\s*um\s*(\d\d:\d\d)/),e=txt.match(/Ende:\s*(\d\d\.\d\d\.\d\d)\s*um\s*(\d\d:\d\d)/);
+  if(b){w.push({s:dt(b[1],b[2]),e:e?dt(e[1],e[2]):new Date(8.6e15),long:true})}
+  for(const l of desc){
+    if((m=l.match(/^Jeden (.+?) zwischen dem (\d\d\.\d\d\.\d\d) und dem (\d\d\.\d\d\.\d\d) von (\d\d:\d\d) bis (\d\d:\d\d)/))){
+      const days=m[1].toLowerCase().split(/,\s*|\s+und\s+/).map(s=>WD[s.trim()]).filter(v=>v!=null);
+      for(let d=dt(m[2]);d<=dt(m[3],'23:59');d=new Date(d.getFullYear(),d.getMonth(),d.getDate()+1)){
+        if(!days.includes(d.getDay()))continue;
+        const ds=d.toLocaleDateString('de-DE',{day:'2-digit',month:'2-digit',year:'2-digit'});
+        let s=dt(ds,m[4]),en=dt(ds,m[5]);if(en<=s)en=new Date(+en+864e5);w.push({s,e:en});
+      }
+    }else if((m=l.match(/^(\d\d\.\d\d\.\d\d)\s+von\s+(\d\d:\d\d)\s+bis\s+(\d\d:\d\d)/))){
+      let s=dt(m[1],m[2]),en=dt(m[1],m[3]);if(en<=s)en=new Date(+en+864e5);w.push({s,e:en});
+    }else if((m=l.match(/^(\d\d\.\d\d\.\d\d)\s+(\d\d:\d\d)\s+bis zum\s+(\d\d\.\d\d\.\d\d)\s+(\d\d:\d\d)/))){
+      w.push({s:dt(m[1],m[2]),e:dt(m[3],m[4])});
+    }
+  }
+  if(!w.length&&x.startTimestamp)w.push({s:new Date(x.startTimestamp),e:new Date(8.6e15),long:true});
+  if(!w.length)w.push({s:new Date(0),e:new Date(8.6e15),long:true,unk:true});
+  return w;
+}
+// Nachtfenster: beginnt abends (ab 18 Uhr) oder in der Nacht (vor 5 Uhr)
+const isNight=x=>{const h=x.s.getHours();return(h>=18||h<5)&&(x.e-x.s)<=16*3600e3};
+
+function parse(x,svc){
+  const desc=(x.description||[]).map(String),txt=desc.join(' ');
+  const g=re=>{const m=txt.match(re);return m?num(m[1]):null};
+  const ws=windows(desc,x);
+  let art;
+  if(svc==='closure')art='Sperrung';
+  else if(x.display_type==='ROADWORKS'&&ws.some(w=>w.long))art='Dauer';
+  else{const n=ws.filter(isNight).length;art=n===ws.length?'Nacht':n===0?'Tag':'Tag/Nacht'}
+  const [road,...rest]=(x.title||'').split('|');
+  return{id:x.identifier,road:road.trim(),sect:rest.join('|').trim(),dir:(x.subtitle||'').trim(),art,ws,
+    w:g(/Durchfahrtsbreite:?\s*([\d.,]+)\s*m/i),
+    g:g(/Gesamtgewicht:?\s*([\d.,]+)\s*t/i)??g(/max\.?\s*([\d.,]+)\s*t\s*Gesamtgewicht/i),v:g(/Max\.\s*(\d+)\s*km\/h/),
+    blocked:svc==='closure'||x.isBlocked==='true',future:!!x.future,
+    lat:x.coordinate?.lat,lng:x.coordinate?.long,geo:x.geometry,desc};
+}
+
+function rate(it,veh){
+  const why=[];let s='g';
+  if(it.blocked){return{s:'s',why:['Fahrbahn bzw. Anschlussstelle gesperrt']}}
+  if(it.w==null){s='y';why.push('Restbreite nicht angegeben')}
+  else if(it.w<veh.b){s='r';why.push(`Restbreite ${it.w} m < Fahrzeug ${veh.b} m`)}
+  else if(it.w<veh.b+veh.z){s='y';why.push(`Restbreite ${it.w} m nur knapp über ${veh.b} m`)}
+  if(it.g!=null&&veh.g&&it.g<veh.g){s='r';why.push(`zul. Gesamtgewicht ${it.g} t < ${veh.g} t`)}
+  return{s,why};
+}
+
+const fmt=d=>d.getFullYear()>2200?'offen':d.toLocaleString('de-DE',{weekday:'short',day:'2-digit',month:'2-digit',year:'2-digit',hour:'2-digit',minute:'2-digit'});
+const fmtW=w=>w.unk?'keine Zeitangabe':`${fmt(w.s)} – ${fmt(w.e)}`;
+
+// ---------- Prüfung ----------
+async function loadRoad(r){
+  const c=rwCache[r];if(c&&Date.now()-c.t<5*60e3)return c.items;
+  const out=[];
+  await Promise.all(['roadworks','closure'].map(async svc=>{
+    const res=await fetch(API+encodeURIComponent(r)+'/services/'+svc);
+    if(!res.ok)throw new Error(`${r} (${svc}): HTTP ${res.status}`);
+    const j=await res.json();(j[svc]||[]).forEach(x=>out.push(parse(x,svc)));
+  }));
+  rwCache[r]={t:Date.now(),items:out};return out;
+}
+async function run(){
+  if(busy)return;busy=true;save();
+  try{
+    route=null;routeInfo='';
+    if(mode==='R'){sel=await calcRoute();renderChips();save()}
+    if(!sel.length){status(mode==='R'?'Die Route nutzt keine Autobahn.':'Bitte mindestens eine Autobahn eintragen.',true);items=[];shown=[];draw();return}
+    let done=0;const all=[];
+    status(`Lade Baustellen für ${sel.join(', ')} …`);
+    await Promise.all(sel.map(async r=>{(await loadRoad(r)).forEach(x=>all.push(x));status(`Lade Baustellen … ${++done} von ${sel.length}`)}));
+    const seen=new Set();items=all.filter(x=>!seen.has(x.id)&&seen.add(x.id));
+    evaluate();
+  }catch(err){status('Prüfung fehlgeschlagen: '+err.message,true)}
+  finally{busy=false}
+}
+$('f').addEventListener('submit',e=>{e.preventDefault();run()});
+['cD','cT','cN','cS','cK','cG','vb','vg','vz'].forEach(k=>$(k).addEventListener('change',()=>{save();if(items.length)evaluate()}));
+$('q').addEventListener('input',()=>items.length&&render());
+
+function evaluate(){
+  const[a,b]=range(),veh={b:num($('vb').value)||0,g:num($('vg').value),z:num($('vz').value)||0};
+  const on={Dauer:$('cD').checked,Tag:$('cT').checked,Nacht:$('cN').checked,'Tag/Nacht':$('cT').checked||$('cN').checked,Sperrung:$('cS').checked};
+  if(route)items.forEach(it=>{it.onR=onRoute(it)});
+  shown=items.map(it=>{const inr=it.ws.filter(w=>w.e>a&&w.s<b);return{...it,inr,...rate(it,veh)}})
+    .filter(it=>it.inr.length&&on[it.art]&&(!$('cK').checked||it.s!=='g')&&(!route||it.onR));
+  const c={r:0,y:0,g:0,s:0};shown.forEach(x=>c[x.s]++);
+  $('nR').textContent=c.r;$('nY').textContent=c.y;$('nG').textContent=c.g;$('nS').textContent=c.s;
+  status(`${routeInfo?routeInfo+' · ':''}${shown.length} Einträge ${route?'auf der Route':'auf '+sel.join(', ')} im Zeitraum ${fmt(a)} bis ${fmt(b)} · Stand ${new Date().toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'})} Uhr`);
+  render();draw();
+}
+
+const ORD={s:0,r:1,y:2,g:3};
+function render(){
+  const q=$('q').value.toLowerCase();
+  const rows=shown.filter(x=>!q||[x.road,x.sect,x.dir,x.art,...x.desc].join(' ').toLowerCase().includes(q));
+  const key=x=>sortKey==='st'?ORD[x.s]:sortKey==='t0'?+x.inr[0].s:sortKey==='road'?x.road.replace(/\d+/,n=>n.padStart(4,'0'))+x.sect:x[sortKey]??9e9;
+  rows.sort((p,q)=>(key(p)>key(q)?1:key(p)<key(q)?-1:0)*sortDir);
+  $('tb').innerHTML=rows.length?rows.map(x=>`<tr data-id="${esc(x.id)}">
+    <td><span class="tag t-${x.s}">${STXT[x.s]}</span><div class="sub">${esc(x.why.join('; '))}</div></td>
+    <td><b>${esc(x.road)}</b> ${esc(x.sect)}<div class="sub">${esc(x.dir)}</div></td>
+    <td><span class="art">${esc(x.art)}</span>${x.future?'<div class="sub">geplant</div>':''}</td>
+    <td>${x.inr.slice(0,3).map(w=>`<div class="win">${esc(fmtW(w))}</div>`).join('')}${x.inr.length>3?`<div class="sub">+ ${x.inr.length-3} weitere</div>`:''}</td>
+    <td class="n">${x.w!=null?esc(x.w.toLocaleString('de-DE'))+' m':'–'}</td>
+    <td class="n">${x.g!=null?esc(x.g.toLocaleString('de-DE'))+' t':'–'}</td>
+    <td class="n">${x.v??'–'}</td></tr>`).join(''):'<tr><td colspan="7" class="sub">Keine Einträge für diese Auswahl.</td></tr>';
+}
+document.querySelector('thead').addEventListener('click',e=>{const k=e.target.closest('th')?.dataset.s;if(!k)return;sortDir=sortKey===k?-sortDir:1;sortKey=k;render()});
+$('tb').addEventListener('click',e=>{const id=e.target.closest('tr')?.dataset.id;const l=id&&lines[id];if(l&&map){map.fitBounds(l.getBounds?l.getBounds():L.latLngBounds([l.getLatLng()]),{maxZoom:14});l.openPopup();$('map').scrollIntoView({behavior:'smooth',block:'center'})}});
+
+// ---------- Karte ----------
+let fitNext=true;
+function initMap(){
+  if(!window.L){$('map').innerHTML='<p style="padding:16px">Karte konnte nicht geladen werden.</p>';return}
+  map=L.map('map').setView([51.2,10.4],6);
+  L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',{maxZoom:19,subdomains:'abcd',attribution:'© OpenStreetMap-Mitwirkende © CARTO · Daten: Autobahn GmbH des Bundes'}).addTo(map);
+  layer=L.layerGroup().addTo(map);mkLayer=L.layerGroup().addTo(map);
+}
+const ptLabel=ll=>`Kartenpunkt ${ll.lat.toFixed(5)}, ${ll.lng.toFixed(5)}`;
+function insertVia(ll){
+  if(!route||busy)return;
+  const ci=nearest([ll.lng,ll.lat],1e9).i;let pos=1;
+  wps.forEach((w,i)=>{if(i>0&&i<wps.length-1&&w.c&&nearest(w.c,1e9).i<=ci)pos=i+1});
+  wps.splice(pos,0,{...newWp('V'),txt:ptLabel(ll),c:[ll.lng,ll.lat]});renderWps();fitNext=false;run();
+}
+function drawMarkers(){
+  mkLayer.clearLayers();if(mode!=='R'||!route)return;let v=0;
+  wps.forEach((w,i)=>{if(!w.c)return;const lab=w.t==='V'?String(++v):w.t;
+    const m=L.marker([w.c[1],w.c[0]],{draggable:true,zIndexOffset:1000,icon:L.divIcon({className:'',html:`<div class="mk" style="background:${w.t==='S'?'#2fb35a':w.t==='Z'?'#ed2024':'#555'}">${lab}</div>`,iconSize:[28,28],iconAnchor:[14,14]})}).addTo(mkLayer);
+    const name=w.m==='gx'&&GX[w.gi]?gxLabel(GX[w.gi]):w.txt;
+    m.bindTooltip(`${wpTitle(w)}: ${esc(name)}`);
+    if(w.t==='V'){const box=document.createElement('div');box.innerHTML=`<b>Zwischenziel ${lab}</b><br>${esc(name)}<br>`;const bt=document.createElement('button');bt.className='popbtn';bt.textContent='Wegpunkt entfernen';bt.onclick=()=>{wps.splice(i,1);renderWps();fitNext=false;run()};box.appendChild(bt);m.bindPopup(box)}
+    m.on('dragend',()=>{const ll=m.getLatLng();w.c=[ll.lng,ll.lat];w.m='adr';w.txt=ptLabel(ll);renderWps();fitNext=false;run()});
+  });
+}
+function draw(){
+  if(!map)return;layer.clearLayers();lines={};const bounds=[];
+  if(route){
+    const pts=route.map(c=>[c[1],c[0]]);
+    L.polyline(pts,{color:'#000',weight:11,opacity:.6,interactive:false}).addTo(layer);
+    const rl=L.polyline(pts,{color:'#ffffff',weight:5,opacity:.85}).addTo(layer);
+    rl.bindTooltip('Klicken für neuen Wegpunkt',{sticky:true});rl.on('click',e=>{L.DomEvent.stop(e);insertVia(e.latlng)});
+    if(fitNext)map.fitBounds(rl.getBounds(),{padding:[30,30]});
+  }
+  [...shown].sort((a,b)=>ORD[b.s]-ORD[a.s]).forEach(x=>{
+    const pop=`<b>${esc(x.road)} ${esc(x.sect)}</b><br>${esc(x.dir)}<br><b>${STXT[x.s]}</b> · ${esc(x.art)}<br>${esc(x.why.join('; '))}<br>Restbreite: ${x.w!=null?esc(x.w)+' m':'–'}<br>${x.inr.slice(0,2).map(w=>esc(fmtW(w))).join('<br>')}`;
+    let l;
+    if(x.geo?.type==='LineString'&&x.geo.coordinates?.length>1){l=L.polyline(x.geo.coordinates.map(c=>[c[1],c[0]]),{color:COL[x.s],weight:x.s==='g'?4:7,opacity:.95})}
+    else if(x.lat!=null){l=L.circleMarker([x.lat,x.lng],{radius:7,color:'#000',weight:2,fillColor:COL[x.s],fillOpacity:1})}
+    if(!l)return;l.bindPopup(pop).addTo(layer);lines[x.id]=l;
+    if(x.lat!=null)bounds.push([x.lat,x.lng]);
+  });
+  if(bounds.length&&!route&&fitNext)map.fitBounds(bounds,{padding:[30,30]});
+  drawMarkers();fitNext=true;
+}
+
+function status(t,err){$('st').textContent=t;$('st').className='status'+(err?' err':'')}
+
+// ---------- Export ----------
+$('csv').onclick=()=>{
+  if(!shown.length){status('Erst eine Prüfung durchführen.',true);return}
+  const q=s=>'"'+String(s??'').replace(/"/g,'""')+'"';
+  const head=['Status','Grund','Autobahn','Abschnitt','Richtung','Art','Zeitfenster','Restbreite m','Gewicht t','km/h'];
+  const rows=shown.map(x=>[STXT[x.s],x.why.join('; '),x.road,x.sect,x.dir,x.art,x.inr.map(fmtW).join(' | '),x.w,x.g,x.v].map(v=>q(typeof v==='number'?String(v).replace('.',','):v)).join(';'));
+  const blob=new Blob(['\ufeff'+[head.map(q).join(';'),...rows].join('\r\n')],{type:'text/csv;charset=utf-8'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`routenpruefung_${sel.join('-')}_${new Date().toISOString().slice(0,10)}.csv`;a.click();
+};
+$('prn').onclick=()=>window.print();
+
+// ---------- Start ----------
+load();$('zr').onchange();setMode(mode);renderWps();renderChips();initMap();
+fetch(API).then(r=>r.json()).then(j=>{
+  roads=(j.roads||[]).map(s=>s.trim()).filter(Boolean);
+  $('roads').innerHTML=roads.map(r=>`<option value="${esc(r)}">`).join('');
+  sel=sel.filter(r=>roads.includes(r));renderChips();
+}).catch(()=>status('Autobahnliste konnte nicht geladen werden. Bitte Internetverbindung prüfen.',true));
+}
+</script>
+</body>
+</html>
