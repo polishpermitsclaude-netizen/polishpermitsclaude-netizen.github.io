@@ -64,7 +64,7 @@ main{display:grid;gap:16px;align-content:start}
 .sum{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
 .k{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;border-top:4px solid var(--gry)}
 .k b{display:block;font:500 34px/1 Oswald,sans-serif}.k span{font-size:12.5px;color:var(--mut);font-weight:500}
-.k.r{border-top-color:var(--red)}.k.y{border-top-color:var(--yel)}.k.g{border-top-color:var(--grn)}.k.s{border-top-color:#fff}
+.k.r{border-top-color:var(--red)}.k.y{border-top-color:var(--yel)}.k.g{border-top-color:var(--grn)}.k.s{border-top-color:var(--red)}
 #map{height:520px;border-radius:12px;border:1px solid var(--line);background:#1a1a1a}
 .maphint{font-size:12.5px;color:var(--mut);margin-top:-8px}
 .status{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;color:#d6d6d6}
@@ -81,7 +81,8 @@ tr:hover td{background:#1c1c1c}tr{cursor:pointer}
 .t-o{background:#3a3a3a;color:#ddd}
 .t-a{background:#262626;color:#ccc;border:1px solid #555}
 tr.opp td{opacity:.55}
-.t-r{background:var(--red)}.t-y{background:var(--yel);color:#1d1600}.t-g{background:var(--grn)}.t-s{background:#fff;color:#111}
+.t-r{background:var(--red)}.t-y{background:var(--yel);color:#1d1600}.t-g{background:var(--grn)}.t-s{background:var(--red)}
+.tag svg{width:15px;height:15px;vertical-align:-3px;margin:0 4px 0 -4px}
 .art{font-size:11.5px;border:1px solid #3a3a3a;border-radius:999px;padding:1px 8px;white-space:nowrap;color:#ddd}
 .sub{color:var(--mut);font-size:12px}
 .win{white-space:nowrap;font-size:12.5px}
@@ -214,7 +215,7 @@ const gxCmp=(a,b)=>a[1].localeCompare(b[1],'de',{numeric:false})||a[2].localeCom
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const num=s=>s==null||s===''?null:parseFloat(String(s).replace(',','.'));
-const COL={r:'#ed2024',y:'#f2b705',g:'#2fb35a',s:'#222',a:'#6b6b6b',o:'#8a8a8a'};
+const COL={r:'#ed2024',y:'#f2b705',g:'#2fb35a',s:'#ed2024',a:'#6b6b6b',o:'#8a8a8a'};
 const STXT={r:'Nicht passierbar',y:'Prüfen',g:'Passierbar',s:'Gesperrt',a:'Abfahrt gesperrt',o:'Gegenrichtung'};
 let roads=[],sel=[],items=[],shown=[],sortKey='st',sortDir=1,map=null,layer=null,mkLayer=null,lines={};
 let mode='R',route=null,routeInfo='',busy=false,bridges=null,brErr='';const coords={},rwCache={};
@@ -510,6 +511,12 @@ function evaluate(){
   render();draw();
 }
 
+// Verkehrszeichen-Icons (Z 123 Arbeitsstelle, Z 250 Verbot für Fahrzeuge aller Art)
+const IC_BAU='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5 23.6 22H.4z" fill="#fff" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/><path d="M12 5.4 19.6 19.4H4.4z" fill="#f2b705" stroke="#ed2024" stroke-width="2" stroke-linejoin="round"/><circle cx="11.6" cy="9.6" r="1.25"/><path d="M11 11.2l-2.3 3.6-1.6 3h1.5l1.3-2.4 1.4 1.1.4 1.6h1.4l-.5-2.3-1.5-1.3 1-1.6 1.3 1.2 2.5 3.9h1.2l-2.8-4.4-1.9-2.3z"/><path d="M5.6 18.4c.8-1.1 1.6-1.1 2.3 0zM15.6 18.4c.9-1.3 2-1.3 2.9 0z"/></svg>';
+const IC_ZZ='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#fff"/><circle cx="12" cy="12" r="7.6" fill="#fff" stroke="#ed2024" stroke-width="3.6"/></svg>';
+const isBau=x=>!x.br&&x.s==='r';
+const tagHtml=x=>x.s==='s'?`<span class="tag t-s" title="Fahrbahn gesperrt">${IC_ZZ}Gesperrt</span>`:isBau(x)?`<span class="tag t-r" title="Baustelle – für dieses Fahrzeug nicht passierbar">${IC_BAU}Baustelle</span>`:`<span class="tag t-${x.s}">${STXT[x.s]}</span>`;
+const labTxt=x=>isBau(x)?'Baustelle – nicht passierbar':STXT[x.s];
 const ORD={s:0,r:1,y:2,g:3,a:4,o:5};
 function render(){
   const q=$('q').value.toLowerCase();
@@ -518,7 +525,7 @@ function render(){
   const grp=x=>x.s==='o'?2:x.s==='a'?1:0; // Abfahrten und Gegenrichtung immer unten
   rows.sort((p,q)=>(grp(p)-grp(q))||(key(p)>key(q)?1:key(p)<key(q)?-1:0)*sortDir);
   $('tb').innerHTML=rows.length?rows.map(x=>`<tr data-id="${esc(x.id)}"${x.s==='o'||x.s==='a'?' class="opp"':''}>
-    <td><span class="tag t-${x.s}">${STXT[x.s]}</span><div class="sub">${esc(x.why.join('; '))}</div></td>
+    <td>${tagHtml(x)}<div class="sub">${esc(x.why.join('; '))}</div></td>
     <td><b>${esc(x.road)}</b> ${esc(x.sect)}<div class="sub">${esc(x.dir)}</div></td>
     <td><span class="art">${esc(x.art)}</span>${x.future?'<div class="sub">geplant</div>':''}</td>
     <td>${x.inr.slice(0,3).map(w=>`<div class="win">${esc(fmtW(w))}</div>`).join('')}${x.inr.length>3?`<div class="sub">+ ${x.inr.length-3} weitere</div>`:''}</td>
@@ -564,9 +571,9 @@ function draw(){
     if(fitNext)map.fitBounds(rl.getBounds(),{padding:[30,30]});
   }
   [...shown].sort((a,b)=>ORD[b.s]-ORD[a.s]).forEach(x=>{
-    const pop=x.br?`<b>Brücke: ${esc(x.sect)}</b><br>Beschränkung: ${esc(x.dir)}<br><b>${STXT[x.s]}</b><br>${esc(x.why.join('; '))}<br><span style="opacity:.7">Bitte prüfen, ob die Route über dieses Bauwerk führt.</span>`:`<b>${esc(x.road)} ${esc(x.sect)}</b><br>${esc(x.dir)}<br><b>${STXT[x.s]}</b> · ${esc(x.art)}<br>${esc(x.why.join('; '))}<br>Restbreite: ${x.w!=null?esc(x.w)+' m':'–'}<br>${x.inr.slice(0,2).map(w=>esc(fmtW(w))).join('<br>')}`;
+    const pop=x.br?`<b>Brücke: ${esc(x.sect)}</b><br>Beschränkung: ${esc(x.dir)}<br><b>${STXT[x.s]}</b><br>${esc(x.why.join('; '))}<br><span style="opacity:.7">Bitte prüfen, ob die Route über dieses Bauwerk führt.</span>`:`<b>${esc(x.road)} ${esc(x.sect)}</b><br>${esc(x.dir)}<br><b>${labTxt(x)}</b> · ${esc(x.art)}<br>${esc(x.why.join('; '))}<br>Restbreite: ${x.w!=null?esc(x.w)+' m':'–'}<br>${x.inr.slice(0,2).map(w=>esc(fmtW(w))).join('<br>')}`;
     let l;
-    if(x.geo?.type==='LineString'&&x.geo.coordinates?.length>1){l=L.polyline(x.geo.coordinates.map(c=>[c[1],c[0]]),x.s==='o'||x.s==='a'?{color:COL[x.s],weight:4,opacity:.7,dashArray:'6 6'}:{color:COL[x.s],weight:x.s==='g'?4:7,opacity:.95})}
+    if(x.geo?.type==='LineString'&&x.geo.coordinates?.length>1){l=L.polyline(x.geo.coordinates.map(c=>[c[1],c[0]]),x.s==='o'||x.s==='a'?{color:COL[x.s],weight:4,opacity:.7,dashArray:'6 6'}:{color:COL[x.s],weight:x.s==='g'?4:7,opacity:.95,dashArray:x.s==='s'?'14 7':null})}
     else if(x.br){l=L.marker([x.lat,x.lng],{zIndexOffset:500,icon:L.divIcon({className:'',html:`<div class="brk" style="background:${COL[x.s]}">B</div>`,iconSize:[24,24],iconAnchor:[12,12]})})}
     else if(x.lat!=null){l=L.circleMarker([x.lat,x.lng],{radius:x.s==='a'?5:7,color:'#fff',weight:2,fillColor:COL[x.s],fillOpacity:x.s==='a'?.8:1})}
     if(!l)return;l.bindPopup(pop).addTo(layer);lines[x.id]=l;
@@ -583,7 +590,7 @@ $('csv').onclick=()=>{
   if(!shown.length){status('Erst eine Prüfung durchführen.',true);return}
   const q=s=>'"'+String(s??'').replace(/"/g,'""')+'"';
   const head=['Status','Grund','Autobahn','Abschnitt','Richtung','Art','Zeitfenster','Restbreite m','Gewicht t','km/h'];
-  const rows=shown.map(x=>[STXT[x.s],x.why.join('; '),x.road,x.sect,x.dir,x.art,x.inr.map(fmtW).join(' | '),x.w,x.g,x.v].map(v=>q(typeof v==='number'?String(v).replace('.',','):v)).join(';'));
+  const rows=shown.map(x=>[labTxt(x),x.why.join('; '),x.road,x.sect,x.dir,x.art,x.inr.map(fmtW).join(' | '),x.w,x.g,x.v].map(v=>q(typeof v==='number'?String(v).replace('.',','):v)).join(';'));
   const blob=new Blob(['\ufeff'+[head.map(q).join(';'),...rows].join('\r\n')],{type:'text/csv;charset=utf-8'});
   const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`routenpruefung_${sel.join('-')}_${new Date().toISOString().slice(0,10)}.csv`;a.click();
 };
