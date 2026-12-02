@@ -229,7 +229,7 @@ rInfo:'Route {0} km über {1}',noA:'keine Autobahn',rm:'{0} entfernen',noSel:'No
 b_all:'für jeglichen Verkehr gesperrt',b_gst:'für genehmigungspflichtige Schwertransporte gesperrt',b_aloneY:'Alleinfahrt auf dem Bauwerk ab {0} t',b_aloneG:'Alleinfahrt erst ab {0} t',b_wEnter:'max. {0} t – Gewicht eingeben',b_wR:'max. {0} t < Fahrzeug {1} t',b_wG:'max. {0} t ≥ Fahrzeug {1} t',b_chk:'Beschränkung prüfen',b_axR:'Achslast max. {0} t < {1} t',b_axY:'Achslast max. {0} t prüfen',
 r_exit:'Ab- bzw. Auffahrt gesperrt – Hauptfahrbahn befahrbar',r_closed:'Fahrbahn gesperrt',r_wUnk:'Restbreite nicht angegeben',r_wR:'Restbreite {0} m < Fahrzeug {1} m',r_wY:'Restbreite {0} m nur knapp über {1} m',r_gR:'zul. Gesamtgewicht {0} t < {1} t',
 opp:'andere Fahrtrichtung (laut Linienverlauf) – Status wäre: {0}',open:'offen',perm:'dauerhaft',noTime:'keine Zeitangabe',
-s_noA:'Die Route nutzt keine Autobahn.',s_needA:'Bitte mindestens eine Autobahn eintragen.',s_load:'Lade Baustellen für {0} …',s_loadN:'Lade Baustellen … {0} von {1}',s_brErr:' · Brückendaten konnten nicht geladen werden',s_fail:'Prüfung fehlgeschlagen: ',
+s_noA:'Die Route nutzt keine Autobahn.',s_needA:'Bitte mindestens eine Autobahn eintragen.',s_load:'Lade Baustellen für {0} …',allA:'alle Autobahnen',s_loadN:'Lade Baustellen … {0} von {1}',s_brErr:' · Brückendaten konnten nicht geladen werden',s_fail:'Prüfung fehlgeschlagen: ',
 brOn:'Brückenbeschränkungen werden angezeigt',brOff:'Brückenbeschränkungen ausgeblendet',
 e_n:'{0} Einträge',e_onR:'auf der Route',e_on:'auf {0}',e_per:' im Zeitraum {0} bis {1}',e_br:' · davon {0} lastbeschränkte Brücken',e_opp:' · {0} in Gegenrichtung (grau)',e_exit:' · {0} gesperrte Ab-/Auffahrten (unten)',e_at:' · Stand {0} Uhr',
 st_r:'Nicht passierbar',st_y:'Prüfen',st_g:'Passierbar',st_s:'Gesperrt',st_a:'Abfahrt gesperrt',st_o:'Gegenrichtung',
@@ -260,7 +260,7 @@ rInfo:'Trasa {0} km przez {1}',noA:'brak autostrady',rm:'Usuń {0}',noSel:'Nie w
 b_all:'zamknięty dla całego ruchu',b_gst:'zamknięty dla transportów nienormatywnych wymagających zezwolenia',b_aloneY:'od {0} t przejazd po obiekcie bez innych pojazdów',b_aloneG:'przejazd bez innych pojazdów dopiero od {0} t',b_wEnter:'maks. {0} t – podaj masę',b_wR:'maks. {0} t < pojazd {1} t',b_wG:'maks. {0} t ≥ pojazd {1} t',b_chk:'Sprawdź ograniczenie',b_axR:'nacisk na oś maks. {0} t < {1} t',b_axY:'sprawdź nacisk na oś (maks. {0} t)',
 r_exit:'Zjazd lub wjazd zamknięty – jezdnia główna przejezdna',r_closed:'Jezdnia zamknięta',r_wUnk:'Nie podano szerokości przejazdu',r_wR:'Szerokość przejazdu {0} m < pojazd {1} m',r_wY:'Szerokość przejazdu {0} m tylko nieznacznie powyżej {1} m',r_gR:'dop. masa całkowita {0} t < {1} t',
 opp:'przeciwny kierunek jazdy (wg przebiegu odcinka) – status byłby: {0}',open:'otwarte',perm:'stałe',noTime:'brak danych o czasie',
-s_noA:'Trasa nie prowadzi autostradą.',s_needA:'Wpisz co najmniej jedną autostradę.',s_load:'Wczytuję roboty drogowe dla {0} …',s_loadN:'Wczytuję roboty drogowe … {0} z {1}',s_brErr:' · nie udało się wczytać danych o mostach',s_fail:'Sprawdzenie nie powiodło się: ',
+s_noA:'Trasa nie prowadzi autostradą.',s_needA:'Wpisz co najmniej jedną autostradę.',s_load:'Wczytuję roboty drogowe dla {0} …',allA:'wszystkich autostrad',s_loadN:'Wczytuję roboty drogowe … {0} z {1}',s_brErr:' · nie udało się wczytać danych o mostach',s_fail:'Sprawdzenie nie powiodło się: ',
 brOn:'Ograniczenia mostów są wyświetlane',brOff:'Ograniczenia mostów są ukryte',
 e_n:'Pozycje: {0}',e_onR:'na trasie',e_on:'na {0}',e_per:' w okresie od {0} do {1}',e_br:' · w tym mosty z ograniczeniem nośności: {0}',e_opp:' · w przeciwnym kierunku (szare): {0}',e_exit:' · zamknięte zjazdy/wjazdy (na dole): {0}',e_at:' · stan na {0}',
 st_r:'Nieprzejezdne',st_y:'Sprawdzić',st_g:'Przejezdne',st_s:'Zamknięte',st_a:'Zjazd zamknięty',st_o:'Przeciwny kierunek',
@@ -291,7 +291,7 @@ rInfo:'Route {0} km via {1}',noA:'no motorway',rm:'Remove {0}',noSel:'No motorwa
 b_all:'closed to all traffic',b_gst:'closed to abnormal loads requiring a permit',b_aloneY:'solo crossing of the structure from {0} t',b_aloneG:'solo crossing only from {0} t',b_wEnter:'max. {0} t – enter weight',b_wR:'max. {0} t < vehicle {1} t',b_wG:'max. {0} t ≥ vehicle {1} t',b_chk:'Check restriction',b_axR:'axle load max. {0} t < {1} t',b_axY:'check axle load (max. {0} t)',
 r_exit:'Exit or entry closed – main carriageway open',r_closed:'Carriageway closed',r_wUnk:'Remaining width not stated',r_wR:'Remaining width {0} m < vehicle {1} m',r_wY:'Remaining width {0} m only just above {1} m',r_gR:'permitted gross weight {0} t < {1} t',
 opp:'opposite direction (based on section geometry) – status would be: {0}',open:'open',perm:'permanent',noTime:'no time given',
-s_noA:'The route does not use a motorway.',s_needA:'Please enter at least one motorway.',s_load:'Loading roadworks for {0} …',s_loadN:'Loading roadworks … {0} of {1}',s_brErr:' · bridge data could not be loaded',s_fail:'Check failed: ',
+s_noA:'The route does not use a motorway.',s_needA:'Please enter at least one motorway.',s_load:'Loading roadworks for {0} …',allA:'all motorways',s_loadN:'Loading roadworks … {0} of {1}',s_brErr:' · bridge data could not be loaded',s_fail:'Check failed: ',
 brOn:'Bridge restrictions are shown',brOff:'Bridge restrictions are hidden',
 e_n:'{0} entries',e_onR:'on the route',e_on:'on {0}',e_per:' in the period {0} to {1}',e_br:' · including {0} weight-restricted bridges',e_opp:' · {0} in opposite direction (grey)',e_exit:' · {0} closed exits/entries (bottom)',e_at:' · as of {0}',
 st_r:'Not passable',st_y:'Check',st_g:'Passable',st_s:'Closed',st_a:'Exit closed',st_o:'Opposite direction',
@@ -415,10 +415,20 @@ async function calcRoute(){
 // ---------- Nähe zur Route ----------
 let RP=[];const K0=Math.PI/180*6371000;
 const P=(lon,lat)=>[lon*K0*Math.cos(51*Math.PI/180),lat*K0];
-function prepRoute(){RP=route.map(c=>P(c[0],c[1]))}
+const CELL=2000;let RG=new Map();
+function prepRoute(){
+  RP=route.map(c=>P(c[0],c[1]));RG=new Map();
+  for(let i=0;i<RP.length-1;i++){const[a,b]=RP[i],[c,d]=RP[i+1];
+    for(let gx=Math.floor(Math.min(a,c)/CELL);gx<=Math.floor(Math.max(a,c)/CELL);gx++)
+      for(let gy=Math.floor(Math.min(b,d)/CELL);gy<=Math.floor(Math.max(b,d)/CELL);gy++){const k=gx+':'+gy;let l=RG.get(k);if(!l)RG.set(k,l=[]);l.push(i)}}
+}
 function nearest(pt,lim=NEAR){
   const[x,y]=P(pt[0],pt[1]);let best=1e18,idx=-1;
-  for(let i=0;i<RP.length-1;i++){const[a,b]=RP[i],[c,d]=RP[i+1];
+  let cand=null;
+  if(lim<=CELL){cand=new Set();const gx=Math.floor(x/CELL),gy=Math.floor(y/CELL);
+    for(let dx=-1;dx<=1;dx++)for(let dy=-1;dy<=1;dy++){const l=RG.get((gx+dx)+':'+(gy+dy));if(l)l.forEach(i=>cand.add(i))}
+    if(!cand.size)return{d:1e9,i:-1}}
+  for(const i of (cand||RP.keys())){if(i>=RP.length-1)continue;const[a,b]=RP[i],[c,d]=RP[i+1];
     if(Math.min(a,c)-x>lim||x-Math.max(a,c)>lim||Math.min(b,d)-y>lim||y-Math.max(b,d)>lim)continue;
     const dx=c-a,dy=d-b,L2=dx*dx+dy*dy,t=L2?Math.max(0,Math.min(1,((x-a)*dx+(y-b)*dy)/L2)):0,ex=a+t*dx-x,ey=b+t*dy-y,dd=ex*ex+ey*ey;
     if(dd<best){best=dd;idx=i}}
@@ -570,11 +580,11 @@ const fmtW=w=>w.perm?tr('perm'):w.unk?tr('noTime'):`${fmt(w.s)} – ${fmt(w.e)}`
 
 // ---------- Prüfung ----------
 async function loadRoad(r){
-  const c=rwCache[r];if(c&&Date.now()-c.t<5*60e3)return c.items;
+  const c=rwCache[r];if(c&&Date.now()-c.t<10*60e3)return c.items;
   const out=[];
   await Promise.all(['roadworks','closure'].map(async svc=>{
     const res=await fetch(API+encodeURIComponent(r)+'/services/'+svc);
-    if(!res.ok)throw new Error(`${r} (${svc}): HTTP ${res.status}`);
+    if(!res.ok){if(mode==='R'&&roads.length)return;throw new Error(`${r} (${svc}): HTTP ${res.status}`)}
     const j=await res.json();(j[svc]||[]).forEach(x=>out.push(parse(x,svc)));
   }));
   rwCache[r]={t:Date.now(),items:out};return out;
@@ -584,10 +594,12 @@ async function run(){
   try{
     route=null;routeInfo=null;
     if(mode==='R'){sel=await calcRoute();renderChips();save()}
-    if(!sel.length){status(tr(mode==='R'?'s_noA':'s_needA'),true);items=[];shown=[];draw();return}
-    let done=0;const all=[];
-    status(tr('s_load',sel.join(', ')));
-    await Promise.all(sel.map(async r=>{(await loadRoad(r)).forEach(x=>all.push(x));status(tr('s_loadN',++done,sel.length))}));
+    if(!sel.length&&!(mode==='R'&&roads.length)){status(tr(mode==='R'?'s_noA':'s_needA'),true);items=[];shown=[];draw();return}
+    // Im Routenmodus alle Autobahnen laden und geometrisch filtern – die Straßennamen des Routendienstes sind unvollständig
+    const list=mode==='R'&&roads.length?roads:sel;
+    let done=0,next=0;const all=[];
+    status(tr('s_load',mode==='R'&&roads.length?tr('allA'):sel.join(', ')));
+    await Promise.all(Array.from({length:Math.min(8,list.length)},async()=>{while(next<list.length){const r=list[next++];try{(await loadRoad(r)).forEach(x=>all.push(x))}catch(e){if(list===sel)throw e}status(tr('s_loadN',++done,list.length))}}));
     brErr='';if(route&&$('cB').checked){try{(await loadBridges()).forEach(x=>all.push(x))}catch(err){brErr='x'}}
     const seen=new Set();items=all.filter(x=>!seen.has(x.id)&&seen.add(x.id));
     evaluate();
@@ -612,7 +624,8 @@ function evaluate(){
   const c={r:0,y:0,g:0,s:0,o:0,a:0};shown.forEach(x=>c[x.s]++);
   $('nR').textContent=c.r;$('nY').textContent=c.y;$('nG').textContent=c.g;$('nS').textContent=c.s;
   const nb=shown.filter(x=>x.br).length,no=c.o;
-  const ri=routeInfo?tr('rInfo',routeInfo.km.toLocaleString(LOC[lang],{maximumFractionDigits:0}),routeInfo.abs.join(', ')||tr('noA'))+(routeInfo.note?tr('noteNoDims'):'')+' · ':'';
+  const usedA=routeInfo?[...new Set([...routeInfo.abs,...items.filter(it=>it.onR&&!it.br&&/^A\d/.test(it.road)).map(it=>it.road)])].sort((p,q)=>parseInt(p.slice(1))-parseInt(q.slice(1))):[];
+  const ri=routeInfo?tr('rInfo',routeInfo.km.toLocaleString(LOC[lang],{maximumFractionDigits:0}),usedA.join(', ')||tr('noA'))+(routeInfo.note?tr('noteNoDims'):'')+' · ':'';
   status(`${ri}${tr('e_n',shown.length)} ${route?tr('e_onR'):tr('e_on',sel.join(', '))}${tr('e_per',fmt(a),fmt(b))}${route&&$('cB').checked?tr('e_br',nb):''}${no?tr('e_opp',no):''}${c.a?tr('e_exit',c.a):''}${brErr?tr('s_brErr'):''}${tr('e_at',new Date().toLocaleTimeString(LOC[lang],{hour:'2-digit',minute:'2-digit'}))}`);
   render();draw();
 }
